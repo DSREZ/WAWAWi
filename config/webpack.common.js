@@ -1,4 +1,4 @@
-// ИИ: Codex. Сборка сайта, UI-кита и стайлгайда. Записи №3, №5 и №6 в README.
+// ИИ: Codex. Сборка сайта, UI-кита, стайлгайда и страницы 404. Записи №3, №5, №6 и №8 в README.
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
@@ -49,6 +49,13 @@ module.exports = {
       template: './src/index.html',
       filename: 'index.html',
       chunks: ['index'],
+      minify: false
+    }),
+    new HtmlWebpackPlugin({
+      template: './src/404.html',
+      filename: '404.html',
+      inject: false,
+      chunks: [],
       minify: false
     }),
     new HtmlWebpackPlugin({
