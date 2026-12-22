@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta name="description" content="UI-кит WAWAWi. Палитра, типографика, сетка, кнопки, фильтры, карточки и иллюстрации для сервиса подбора ужина." />
+    <title>UI-кит · WAWAWi</title>
+    <link rel="icon" href="images/vi-cup.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="dev_build/index.css" />
+  <script defer src="dev_build/ui-kit.js"></script><link href="dev_build/ui-kit.css" rel="stylesheet"></head>
+  <body id="top" class="O_ui_kit">
+    <!-- ИИ: Codex собрал библиотеку компонентов сайта. Запись №5 в README. -->
+    <header class="O_kit_header">
+      <div class="W_container">
+        <a class="A_kit_logo" href="#top" aria-label="WAWAWi, к началу UI-кита">
+          <img src="images/wawawi.svg" alt="WAWAWi" />
+        </a>
+        <button class="A_kit_menu" aria-expanded="false" aria-controls="kit-nav">Разделы</button>
+        <nav class="M_navigation_menu" id="kit-nav" aria-label="Разделы UI-кита">
+          <a href="#colors">Цвета</a>
+          <a href="#type">Шрифты</a>
+          <a href="#grid">Сетка</a>
+          <a href="#buttons">Кнопки</a>
+          <a href="#kitchen">Форма</a>
+          <a href="#cards">Карточки</a>
+          <a href="#graphics">Графика</a>
+          <a href="#motion">Анимация</a>
+        </nav>
+        <a class="A_kit_site" href="index.html">На сайт</a>
+      </div>
+    </header>
+
+    <main class="W_container">
+      <div class="O_kit_cover">
+        <div>
+          <h1 class="title_h1">UI-<span>кит</span></h1>
+          <p>Цвета, шрифты и компоненты WAWAWi.<br />Выбирай, копируй и пробуй в деле.</p>
+          <div class="C_kit_links">
+            <a class="A_button" href="dev_build/variables.css" download="wawawi-variables.css">Скачать CSS-переменные</a>
+            <a class="A_text_link" href="https://github.com/DSREZ/WAWAWi/tree/main/src">Исходники</a>
+          </div>
+        </div>
+        <div class="C_kit_fan" aria-label="Рецепты WAWAWi">
+          <a href="index.html#recipe-toast" aria-label="Открыть рецепт сырного тоста"></a>
+          <a href="index.html#recipe-tomato" aria-label="Открыть рецепт томата с сыром"></a>
+          <a href="index.html#recipe-eggs" aria-label="Открыть рецепт яичницы с томатом"></a>
+        </div>
+      </div>
+
+      <section id="colors" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Палитра</h2>
+          <p>Нажми на цвет, чтобы скопировать HEX</p>
+        </div>
+        <div class="C_swatch_list"></div>
+        <details class="M_extras">
+          <summary>Цвета интерактивных состояний</summary>
+          <div class="C_swatch_list compact"></div>
+        </details>
+      </section>
+
+      <section id="type" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Типографика</h2>
+          <div class="C_kit_switch" role="group" aria-label="Размеры текста">
+            <button data-width="wide" aria-pressed="true">Десктоп</button>
+            <button data-width="small" aria-pressed="false">Телефон</button>
+          </div>
+        </div>
+        <div class="C_font_faces">
+          <a href="fonts/zen-black.woff2" download>
+            <span>Zen Maru Gothic</span>
+            <span>Black · 900</span>
+          </a>
+          <a href="fonts/manrope.woff2" download>
+            <span>Manrope</span>
+            <span>Medium · 500 &nbsp; SemiBold · 600 &nbsp; Bold · 700</span>
+          </a>
+        </div>
+        <div class="M_type_input">
+          <input type="text" aria-label="Свой текст для всех стилей" maxlength="28" placeholder="Введи свою фразу" />
+          <button type="button" class="A_text_link" disabled>Сбросить</button>
+        </div>
+        <div class="C_specimens"></div>
+        <p class="A_kit_note">Размер шрифта и высота строки указаны в пикселях. На узком экране крупные образцы уменьшаются, чтобы поместиться в строку.</p>
+      </section>
+
+      <section id="grid" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Сетка и отступы</h2>
+          <p>При ширине до 740 px блюда идут в одну колонку</p>
+        </div>
+        <div class="C_kit_layouts">
+          <figure>
+            <figcaption>Десктоп <span>1440 px</span></figcaption>
+            <div class="M_grid_diagram">
+              <div><i></i><i></i></div>
+              <div><i>384</i><i>384</i><i>384</i></div>
+            </div>
+            <p>Контент 1200 px · поля 120 px · промежутки 24 px</p>
+          </figure>
+          <figure>
+            <figcaption>Телефон <span>390 px</span></figcaption>
+            <div class="M_grid_diagram">
+              <div><i></i><i></i></div>
+              <div><i>350</i></div>
+            </div>
+            <p>Контент 350 px · поля 20 px · между блюдами 20 px</p>
+          </figure>
+        </div>
+        <div class="W_kit_pair">
+          <div>
+            <h3 class="title_h3">Шаги отступов</h3>
+            <div class="C_kit_spacing" aria-label="Примеры отступов в пикселях"></div>
+          </div>
+          <div>
+            <h3 class="title_h3">Скругления</h3>
+            <div class="C_kit_radii">
+              <span>16 px<small>Поля</small></span>
+              <span>22 px<small>Совет Ви</small></span>
+              <span>24 px<small>Блюда</small></span>
+              <span>999 px<small>Кнопки</small></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="buttons" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Кнопки и состояния</h2>
+          <div class="C_kit_switch" role="group" aria-label="Состояние компонентов">
+            <button data-view="default" aria-pressed="true">Обычное</button>
+            <button data-view="hover" aria-pressed="false">Наведение</button>
+            <button data-view="press" aria-pressed="false">Нажатие</button>
+            <button data-view="focus" aria-pressed="false">Фокус</button>
+          </div>
+        </div>
+        <div class="C_kit_examples" data-preview="default">
+          <div>
+            <div><a class="A_button" href="#kitchen">Подобрать ужин</a></div>
+            <h3>Основная</h3><p>54 px · действие со стрелкой</p>
+          </div>
+          <div>
+            <div><a class="A_collection_link" href="#messages">Коллекция</a></div>
+            <h3>Вторичная</h3><p>44 px · переход к разделу</p>
+          </div>
+          <div>
+            <div><button class="A_save_button" aria-pressed="false" data-example>Сохранить</button></div>
+            <h3>Сохранение</h3><p>Два состояния · нажми для смены</p>
+          </div>
+          <div>
+            <div><a class="A_text_link" href="#cards">Другой рецепт</a></div>
+            <h3>Текстовая ссылка</h3><p>Подчёркивание · второе действие</p>
+          </div>
+        </div>
+        <details class="M_extras">
+          <summary>HTML-код элементов</summary>
+          <p class="A_kit_note">Разметка использует общие классы WAWAWi. Для внешнего проекта понадобятся стили из dev_build/index.css, шрифты и папка images.</p>
+          <div class="C_kit_code"></div>
+        </details>
+      </section>
+
+      <section id="kitchen" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Подбор ужина</h2>
+          <p>Отметь продукты и посмотри, как изменится подборка</p>
+        </div>
+        <div class="W_kit_pair">
+          <form class="M_dinner_form">
+            <h3 class="title_h3">Продукты</h3>
+            <input class="A_search_input" type="search" placeholder="Найти продукт" aria-label="Найти продукт" autocomplete="off" />
+            <div class="C_products" role="group" aria-label="Продукты"></div>
+            <p class="M_no_product" hidden>
+              Такого продукта в списке нет.
+              <button type="button" class="A_text_link">Показать все</button>
+            </p>
+            <fieldset>
+              <legend>Время на готовку</legend>
+              <div class="C_options">
+                <label><input type="radio" name="time" value="10" checked /><span>10 мин</span></label>
+                <label><input type="radio" name="time" value="20" /><span>20 мин</span></label>
+                <label><input type="radio" name="time" value="30" /><span>30 мин</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Как готовить</legend>
+              <div class="C_options">
+                <label><input type="radio" name="method" value="any" checked /><span>Любой способ</span></label>
+                <label><input type="radio" name="method" value="cold" /><span>Без плиты</span></label>
+              </div>
+            </fieldset>
+            <button class="A_button" type="submit">Подобрать ужин</button>
+          </form>
+          <div class="O_slider" role="region" aria-label="Карточка рецепта" aria-roledescription="карусель">
+            <div class="W_card"></div>
+            <div class="M_slider_controls">
+              <button class="A_previous" aria-label="Предыдущий рецепт"></button>
+              <div class="C_slider_dots"></div>
+              <button class="A_next" aria-label="Следующий рецепт"></button>
+            </div>
+            <p class="A_kit_note">Карточка 5:7 · нажми, чтобы увидеть шаги</p>
+          </div>
+        </div>
+        <details class="M_extras">
+          <summary>Размеры полей и правила выбора</summary>
+          <dl class="C_kit_specs">
+            <div><dt>Поиск · 52 px</dt><dd>Показывает совпадения по мере ввода. Попробуй «батон» или «базилик».</dd></div>
+            <div><dt>Продукт · 56 px</dt><dd>Можно выбрать несколько. При поиске активные продукты остаются отмеченными.</dd></div>
+            <div><dt>Фильтр · 44 px</dt><dd>В каждой группе активен один вариант. Все три блюда готовятся за десять минут или быстрее.</dd></div>
+          </dl>
+        </details>
+      </section>
+
+      <section id="cards" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Карточки блюд</h2>
+          <p>Сохранения в UI-ките действуют до перезагрузки</p>
+        </div>
+        <div id="recipes">
+          <div class="M_kit_subhead">
+            <h2 class="title_h3" tabindex="-1" aria-live="polite">Три идеи на ужин</h2>
+            <button class="A_text_link" id="reset-selection">Сбросить выбор</button>
+          </div>
+          <div class="C_dishes"></div>
+          <div class="M_no_recipes" hidden>
+            <p></p><a class="A_text_link" href="#kitchen">Изменить выбор</a>
+            <button type="button" class="A_text_link reset_filters">Сбросить фильтры</button>
+          </div>
+        </div>
+        <p class="A_kit_note">Фото открывает рецепт на сайте. Кнопка в углу добавляет блюдо в демоколлекцию.</p>
+        <details class="M_extras">
+          <summary>Размеры карточек на двух экранах</summary>
+          <table class="M_kit_table">
+            <thead><tr><th>Элемент</th><th>1440 px</th><th>390 px</th></tr></thead>
+            <tbody>
+              <tr><th>Блюдо на главной</th><td>384 × 318</td><td>350 × 294</td></tr>
+              <tr><th>Фото на главной</th><td>382 × 206</td><td>348 × 182</td></tr>
+              <tr><th>Кнопка «Сохранить»</th><td>154 × 44</td><td>137 × 39</td></tr>
+              <tr><th>Блюдо в коллекции</th><td>384 × 356</td><td>350 × 260</td></tr>
+              <tr><th>Карточка рецепта</th><td>470 × 658</td><td>350 × 490</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <div id="messages" class="W_kit_pair">
+          <div>
+            <h3 class="title_h3">Подсказка Ви</h3>
+            <div class="M_tip"><img src="images/vi-cup.svg" alt="" /><p>Если плиты нет, выбери фильтр «Без плиты».</p></div>
+            <p class="A_kit_note">Подсказка рядом с фильтром · минимум 84 px</p>
+          </div>
+          <div>
+            <div class="M_kit_subhead">
+              <h3 class="title_h3">Демоколлекция</h3>
+              <button class="A_text_link" id="empty-toggle">Очистить</button>
+            </div>
+            <div class="M_kit_collection" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="graphics" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Графика</h2>
+          <p>Нажми на любой рисунок, чтобы скачать SVG</p>
+        </div>
+        <div class="C_kit_marks"></div>
+        <h3 class="title_h3">Продукты</h3>
+        <div class="C_kit_icons products"></div>
+        <h3 class="title_h3">Действия и обозначения</h3>
+        <div class="C_kit_icons actions"></div>
+        <details class="M_extras">
+          <summary>Иллюстрации и фотографии</summary>
+          <div class="C_kit_marks illustrations"></div>
+          <div class="C_kit_photos"></div>
+        </details>
+      </section>
+
+      <section id="motion" class="O_kit_section">
+        <div class="M_kit_heading">
+          <h2 class="title_h2">Движение</h2>
+          <button class="A_text_link" id="replay">Повторить анимацию</button>
+        </div>
+        <div class="C_kit_motion">
+          <div>
+            <div aria-hidden="true"><span>Другой рецепт</span></div>
+            <h3>Цвет ссылки</h3><p>180 мс · ease</p>
+          </div>
+          <div>
+            <div aria-hidden="true"><span><img src="images/vi-big.svg" alt="" /></span></div>
+            <h3>Смена экрана</h3><p>320 мс · ease-out</p>
+          </div>
+          <div>
+            <div aria-hidden="true"><span></span></div>
+            <h3>Переворот карточки</h3><p>520 мс · поворот на 180°</p>
+          </div>
+        </div>
+        <p class="A_kit_note">При включённом в системе уменьшении движения состояния переключаются сразу.</p>
+      </section>
+    </main>
+    <footer class="O_kit_footer W_container">
+      <a href="index.html"><img src="images/wordmark.svg" alt="WAWAWi, на сайт" /></a>
+      <a href="https://github.com/DSREZ/WAWAWi">GitHub</a>
+      <a href="#top">Наверх ↑</a>
+    </footer>
+    <div id="status" role="status" class="visually_hidden"></div>
+    <div id="copy-status" role="status"></div>
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<template id="dish-template">
+  <article class="M_dish">
+    <a>
+      <img alt="" />
+      <h3 class="title_h3"></h3>
+    </a>
+    <div>
+      <span class="A_time"></span>
+      <button type="button" class="A_save_button"></button>
+    </div>
+  </article>
+</template>
+
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<template id="card-template">
+  <button type="button" class="O_recipe_card" data-flip aria-pressed="false">
+    <span class="M_card_front">
+      <img class="A_card_photo" alt="" />
+      <span class="A_card_title"></span>
+      <span class="A_card_number"></span>
+      <span class="M_card_info">
+        <span class="A_time"></span>
+        <span class="A_method"></span>
+        <span class="A_turn"></span>
+      </span>
+      <span class="C_stickers"></span>
+    </span>
+    <span class="M_card_back" aria-hidden="true">
+      <strong></strong>
+      <span class="A_amount"></span>
+      <span class="C_instructions"></span>
+      <span class="M_portion">
+        <img src="images/wordmark.svg" alt="WAWAWi" />
+        1 порция
+        <span class="A_turn"></span>
+      </span>
+    </span>
+  </button>
+</template>
+
+  </body>
+</html>
