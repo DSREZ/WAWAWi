@@ -8,7 +8,8 @@ module.exports = {
   // ИИ: Codex добавил отдельную точку входа для UI-кита. Запись №5 в README.
   entry: {
     index: './src/index.js',
-    'ui-kit': './src/pages/ui-kit/ui-kit.js'
+    'ui-kit': './src/pages/ui-kit/ui-kit.js',
+    styleguide: './src/pages/styleguide/styleguide.js'
   },
   output: {
     path: path.resolve(__dirname, '..'),
@@ -29,8 +30,14 @@ module.exports = {
           'css-loader'
         ]
       },
+      // При открытии HTML с диска Chrome блокирует внешние маски в CSS.
+      {
+        test: /styleguide\/clip-(eggs|toast)\.svg$/,
+        type: 'asset/inline'
+      },
       {
         test: /\.(svg|jpg|png|woff2)$/,
+        exclude: /styleguide\/clip-(eggs|toast)\.svg$/,
         type: 'asset/resource',
         generator: {
           filename: ({ filename }) => filename.replace(/^src\//, '')
@@ -49,6 +56,12 @@ module.exports = {
       template: './src/ui-kit.html',
       filename: 'ui-kit.html',
       chunks: ['ui-kit'],
+      minify: false
+    }),
+    new HtmlWebpackPlugin({
+      template: './src/styleguide.html',
+      filename: 'styleguide.html',
+      chunks: ['styleguide'],
       minify: false
     }),
     new MiniCssExtractPlugin({ filename: 'dev_build/[name].css' }),
