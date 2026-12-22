@@ -1,4 +1,4 @@
-// ИИ: Codex перенёс данные из Figma. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Данные рецептов по макету в Figma. Записи №1 и №3 в README.
 
 export const products = {
   egg: { name: 'Яйца', missing: 'яиц', aliases: 'яйцо яиц яйцами' },

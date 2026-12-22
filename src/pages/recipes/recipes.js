@@ -1,4 +1,4 @@
-// ИИ: Codex написал страницу рецепта. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Заполнение страницы рецепта. Записи №1 и №3 в README.
 
 import { showCard } from '../../javascripts/card.js';
 import { updateSaveButton } from '../collection/collection.js';
