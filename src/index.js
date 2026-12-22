@@ -1,5 +1,4 @@
-// ИИ: Codex написал переключение экранов. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Навигация, переходы и фокус. Записи №1, №3, №4 и №7 в README.
 
 import './stylesheets/style.css';
 import './index.css';
@@ -22,7 +21,11 @@ function showCollection() {
   collection.querySelector('.M_empty').hidden = list.length > 0;
 }
 
-// На главной прокручиваем страницу. При смене экрана сразу показываем нужный раздел.
+function focusDestination(target) {
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
 function route(animate = true) {
   const home = document.querySelector('#home');
   const detail = document.querySelector('#detail');
@@ -32,8 +35,10 @@ function route(animate = true) {
   const onHome = !recipe && anchor !== 'collection';
   const destination = document.getElementById(anchor);
   const section = home.contains(destination) ? destination : null;
+  const homeTarget = section?.querySelector('h2') || section || document.querySelector('header');
 
   if (onHome && !home.hidden) {
+    if (animate || anchor) focusDestination(homeTarget);
     scrollToSection(section, animate);
     return;
   }
@@ -55,6 +60,7 @@ function route(animate = true) {
       document.title = 'WAWAWi — Ужин из того, что есть дома';
     }
 
+    focusDestination(onHome ? homeTarget : recipe ? detail : collection);
     scrollToSection(section, false);
   }
 
