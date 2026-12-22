@@ -1,0 +1,27 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+body,
+.title_h1,
+.title_h2,
+.title_h3,
+p,
+fieldset,
+legend,
+ul,
+ol,
+button {
+  margin: 0;
+  padding: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img,
+picture {
+  display: block;
+}
+ul,
+ol {
+  list-style: none;
+}

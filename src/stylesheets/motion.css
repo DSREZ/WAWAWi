@@ -1,0 +1,254 @@
+/* ИИ: Codex добавил анимации интерфейса. Запись №4 в README. */
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.22, 0.8, 0.28, 1);
+    --spring: cubic-bezier(0.24, 1.4, 0.44, 1);
+  }
+
+  /* Отклик на нажатие не меняет размеры кнопки и положение соседей. */
+  a,
+  button,
+  .C_options span,
+  .A_search_input,
+  .M_dish {
+    transition:
+      color 180ms,
+      background-color 200ms,
+      box-shadow 220ms,
+      translate 240ms var(--ease-out),
+      scale 240ms var(--spring);
+  }
+
+  :is(a, button, .C_options label, .M_dish, .A_search_input) {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(.A_button, .A_collection_link, .A_save_button, .C_products button,
+    .M_slider_controls button, .A_logo, .A_pick_link, .A_back_link, .A_another_link,
+    .M_navigation_menu a, .O_footer a, .A_text_link):active,
+  .C_options label:active span,
+  .M_dish:has(a:active) {
+    scale: 0.965;
+    transition-duration: 85ms;
+  }
+
+  .A_button::after,
+  .A_collection_link::before,
+  .A_turn,
+  .C_products img {
+    transition:
+      translate 270ms var(--ease-out),
+      rotate 350ms var(--spring),
+      scale 270ms var(--ease-out),
+      background-color 200ms;
+  }
+
+  .A_search_input:focus {
+    box-shadow: 0 0 0 4px rgb(242 184 75 / 26%);
+    background-color: #fffaf3;
+  }
+
+  .A_search_input:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 0;
+  }
+
+  .C_options span::before {
+    content: '';
+    flex: none;
+    width: 0;
+    height: 14px;
+    margin-right: -8px;
+    opacity: 0;
+    scale: 0.45;
+    background: url('../images/check-light.svg') center / 14px no-repeat;
+    transition:
+      width 220ms var(--ease-out),
+      margin-right 220ms var(--ease-out),
+      opacity 150ms,
+      scale 260ms var(--spring);
+  }
+
+  .C_options input:checked + span::before {
+    width: 14px;
+    margin-right: 0;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .C_products [aria-pressed='true']::after,
+  .A_save_button[aria-pressed='true']::before {
+    animation: check-in 300ms var(--spring);
+  }
+
+  .C_products {
+    align-content: start;
+    overflow: clip;
+    overflow-clip-margin: 8px;
+  }
+
+  .C_products [aria-pressed='false']::after,
+  .A_save_button[aria-pressed='false']::before {
+    animation: icon-in 240ms var(--ease-out);
+  }
+
+  .C_slider_dots button::before {
+    transition:
+      width 280ms var(--ease-out),
+      margin 280ms var(--ease-out),
+      background-color 210ms;
+  }
+
+  .O_recipe_card {
+    transition:
+      transform 520ms cubic-bezier(0.4, 0.05, 0.18, 1),
+      scale 230ms var(--ease-out);
+  }
+
+  .O_recipe_card:active {
+    scale: 0.986;
+  }
+
+  .O_recipe_card[aria-pressed='true'] .C_instructions span {
+    animation: step-in 270ms 230ms var(--ease-out) backwards;
+  }
+
+  .O_recipe_card[aria-pressed='true'] .C_instructions span:nth-child(2) {
+    animation-delay: 270ms;
+  }
+
+  .O_recipe_card[aria-pressed='true'] .C_instructions span:nth-child(3) {
+    animation-delay: 310ms;
+  }
+
+  /* При листании поверх новой карточки на мгновение остаётся видимая сторона старой. */
+  .W_card > .leaving {
+    border-radius: 4cqw;
+    transform: none;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 310ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(root) {
+    animation: screen-out 190ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: screen-in 320ms var(--ease-out) both;
+  }
+
+  /* При удалении из коллекции двигаются только карточки. */
+  html.updating-list::view-transition-new(root) {
+    animation: fade-in 230ms ease-out both;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .M_navigation_menu a {
+    position: relative;
+  }
+
+  .M_navigation_menu a::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 7px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--coral);
+    scale: 0 1;
+    transform-origin: left center;
+    transition: scale 270ms var(--ease-out);
+  }
+
+  .M_navigation_menu a:is(:hover, :focus-visible)::after {
+    scale: 1 1;
+  }
+
+  .A_button:hover::after,
+  .A_another_link:hover {
+    translate: 4px 0;
+  }
+
+  .A_back_link:hover {
+    translate: -4px 0;
+  }
+
+  .A_button:hover,
+  .A_save_button:hover,
+  .A_collection_link:hover,
+  .C_products button:hover {
+    translate: 0 -2px;
+  }
+
+  .A_collection_link:hover::before,
+  .C_products button:hover img {
+    rotate: -9deg;
+    scale: 1.09;
+  }
+
+  .M_dish:has(a:hover) {
+    translate: 0 -4px;
+    box-shadow: 0 9px 18px rgb(64 45 14 / 10%);
+  }
+
+  .O_recipe_card:hover .A_turn {
+    rotate: 36deg;
+  }
+}
+
+@keyframes check-in {
+  from {
+    opacity: 0;
+    scale: 0.35;
+    rotate: -18deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes icon-in {
+  from {
+    opacity: 0.3;
+    scale: 0.65;
+    rotate: 14deg;
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 0 7px;
+  }
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

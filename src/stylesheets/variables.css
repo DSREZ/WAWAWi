@@ -1,0 +1,32 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+:root {
+  --paper: #faf6f0;
+  --ink: #262a26;
+  --tofu: #efe8dc;
+  --yellow: #f2b84b;
+  --green: #6b8e6e;
+  --coral: #e87a5d;
+  --line: rgb(38 42 38 / 16%);
+  --heading: 'Zen Maru Gothic', sans-serif;
+  --gutter: max(5vw, (100% - 1200px) / 2);
+  --gap: 24px;
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  :root {
+    --gap: 16px;
+    --gutter: 4vw;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --gutter: max(20px, (100% - 480px) / 2);
+    --gap: 20px;
+    --line: #dcd7cd;
+  }
+}
+@media (max-width: 385px) {
+  :root {
+    --gutter: 16px;
+  }
+}

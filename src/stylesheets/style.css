@@ -1,0 +1,10 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+@import './reset.css';
+@import './typography.css';
+@import './variables.css';
+@import './components/atoms.css';
+@import './components/organisms.css';
+@import './components/molecules.css';
+@import './components/collections.css';
+@import './main.css';
