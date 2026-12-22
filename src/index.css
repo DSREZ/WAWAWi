@@ -142,42 +142,52 @@ img[data-food='eggs'] {
 .O_invitation .title_h2 {
   font-size: clamp(35px, 4vw, 54px);
   line-height: 1.24;
+  text-wrap: balance;
 }
 .O_invitation p {
   margin-top: 23px;
   font-size: clamp(16px, 1.6vw, 21px);
   line-height: 32px;
 }
-.O_invitation .A_button {
-  width: 279px;
-  flex: none;
-}
 .W_invitation_actions {
   display: grid;
+  gap: 12px;
+  width: 280px;
+  flex: none;
+}
+.A_button.A_app_link {
   gap: 8px;
-}
-.A_app_link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  font-size: 15px;
-  font-weight: 700;
-}
-.A_app_link span {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.A_app_link small {
-  padding: 3px 9px;
-  border-radius: 20px;
+  padding-right: 14px;
   background: var(--yellow);
   color: var(--ink);
-  font-size: 12px;
 }
-.A_app_link:hover {
-  color: #9e432d;
+.A_button.A_app_link::after {
+  content: none;
+}
+.A_app_link svg {
+  flex: none;
+}
+.A_app_link small {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 800;
+}
+@media (hover: hover) {
+  .A_button.A_app_link:hover {
+    background: #f6c96f;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .A_app_link svg path:first-child {
+    transition: translate 260ms var(--ease-out);
+  }
+  .A_app_link:hover svg path:first-child {
+    translate: 0 2px;
+  }
 }
 @media (min-width: 741px) and (max-width: 1199px) {
   .O_hero p {
@@ -229,9 +239,6 @@ img[data-food='eggs'] {
   }
   .O_kitchen .title_h2 {
     font-size: 36px;
-  }
-  .O_invitation .A_button {
-    width: 222px;
   }
 }
 @media (max-width: 740px) {
@@ -369,12 +376,15 @@ img[data-food='eggs'] {
     letter-spacing: -0.009em;
     margin-top: 19px;
   }
-  .O_invitation .A_button {
+  .W_invitation_actions {
     margin-top: 24px;
     width: 100%;
   }
 }
 @media (max-width: 385px) {
+  .A_button.A_app_link {
+    font-size: clamp(14px, 4.3vw, 16px);
+  }
   .O_hero .W_container,
   .O_about .W_container {
     margin-inline: 16px;
