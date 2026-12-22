@@ -1,5 +1,4 @@
-// ИИ: Codex написал сохранение рецептов. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Сохранение рецептов в браузере. Записи №1, №3 и №4 в README.
 
 import { recipes } from '../recipes/recipesData.js';
 import { changeView } from '../../javascripts/motion.js';
