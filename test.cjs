@@ -1,4 +1,4 @@
-// ИИ: Codex. Проверка готовых страниц в Chrome. Запись №7 в README.
+// ИИ: Codex. Проверка готовых страниц в Chrome. Записи №7 и №8 в README.
 
 const { before, after, test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -190,6 +190,49 @@ scenario(
     }
     await page.keyboard.press('Escape');
     await checkFocus(link);
+  },
+  { width: 568, height: 320 }
+);
+
+scenario(
+  'index.html',
+  'Ссылка на приложение и возврат к рецептам',
+  async (page) => {
+    await page.locator('.A_app_link').click();
+    await page.waitForURL('**/404.html?from=app');
+    assert.equal(await page.locator('#error-title').textContent(), 'Приложение ещё готовится');
+    await page.getByRole('link', { name: 'К рецептам', exact: true }).click();
+    await page.waitForURL('**/index.html#recipes');
+    assert.equal(await page.locator('#recipes .M_dish').count(), 3);
+    await checkFocus(page.locator('#recipes-title'));
+  },
+  mobile
+);
+
+scenario('index.html', 'Неизвестный рецепт открывает 404', async (page) => {
+  await page.evaluate(() => {
+    location.hash = 'recipe-missing';
+  });
+  await page.waitForURL('**/404.html');
+  assert.equal(await page.locator('#error-title').textContent(), 'Страница не найдена');
+  await page.locator('.C_error_actions .A_pick_link').click();
+  await page.waitForURL('**/index.html');
+  assert.ok(await page.locator('.O_hero').isVisible());
+});
+
+scenario(
+  '404.html',
+  'Изображения и кнопки на низком экране',
+  async (page) => {
+    await page.evaluate(() => Promise.all(Array.from(document.images, (image) => image.decode())));
+    assert.equal(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      page.viewportSize().width
+    );
+    for (const link of await page.locator('.C_error_actions a').all()) {
+      const rect = await link.boundingBox();
+      assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= page.viewportSize().height);
+    }
   },
   { width: 568, height: 320 }
 );
