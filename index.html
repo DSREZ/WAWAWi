@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf6f0" />
+    <meta
+      name="description"
+      content="Отметь продукты, которые есть дома. Ви подскажет, что приготовить на ужин между парами, даже если нет плиты."
+    />
+    <meta property="og:title" content="WAWAWi — Ужин из того, что есть дома" />
+    <meta
+      property="og:description"
+      content="Отметь продукты и выбери простой рецепт на ужин."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <title>WAWAWi — Ужин из того, что есть дома</title>
+    <link rel="icon" href="images/vi-cup.svg" type="image/svg+xml" />
+  <script defer src="dev_build/index.js"></script><link href="dev_build/index.css" rel="stylesheet"></head>
+  <body id="top" class="O_index_body">
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<header class="O_header W_container">
+  <a href="#top" class="A_logo" aria-label="WAWAWi, на главную">
+    <img src="images/wawawi.svg" alt="WAWAWi" />
+  </a>
+  <nav class="M_navigation_menu" aria-label="Разделы сайта">
+    <a href="#about">О проекте</a>
+    <a href="#how">Как это работает</a>
+    <a href="#recipes">Рецепты</a>
+  </nav>
+  <a href="#collection" class="A_collection_link">Коллекция</a>
+</header>
+
+    <main class="O_main">
+      <div id="home" class="W_home">
+        <section class="O_hero">
+          <div class="W_container">
+            <h1 class="title_h1">Ужин из того,<br />что есть <span>дома</span></h1>
+            <p>
+              WAWAWi — сервис для студентов,<br class="mobile_only" />
+              которые начали<br class="desktop_only" />
+              жить отдельно.<br class="mobile_only" />
+              Отметь продукты, и мы предложим<br class="desktop_break" />
+              три простых блюда на выбор.
+            </p>
+            <div class="C_hero_actions">
+              <a class="A_button" href="#how">Как это работает</a>
+              <a class="A_pick_link" href="#kitchen">Подобрать ужин</a>
+            </div>
+          </div>
+          <picture class="A_hero_image">
+            <source media="(max-width: 740px)" srcset="images/toast-small.svg" />
+            <img
+              src="images/toast-cutout.svg"
+              alt="Горячий тост с тянущимся сыром"
+              fetchpriority="high"
+            />
+          </picture>
+        </section>
+
+        <section id="about" class="O_about" aria-labelledby="about-title">
+          <div class="W_container section_line">
+            <div class="W_about_text">
+              <h2 class="title_h2" id="about-title">Ви тоже учится<br />готовить</h2>
+              <p>
+                Ви — кот-поварёнок. Он подскажет,<br class="mobile_only" />
+                что успеешь<br class="desktop_only" />
+                приготовить между парами<br class="mobile_only" />
+                и как обойтись<br class="desktop_only" />
+                без плиты в общежитии.
+              </p>
+              <p class="M_example">
+                Есть яйца и помидор?<br />До яичницы <span>—</span>
+                <strong>десять минут.</strong>
+              </p>
+            </div>
+          </div>
+          <picture class="A_chef_image">
+            <source media="(max-width: 740px)" srcset="images/vi-small.svg" />
+            <img
+              src="images/vi-pan.svg"
+              alt="Котёнок Ви в поварском колпаке выглядывает из-за сковороды"
+            />
+          </picture>
+        </section>
+
+        <section id="how" class="W_container section_line O_how" aria-labelledby="how-title">
+          <h2 class="title_h2" id="how-title">Как это работает</h2>
+          <ol class="C_steps">
+            <li>
+              <picture>
+                <source media="(max-width: 740px)" srcset="images/choose-small.svg" />
+                <img src="images/choose.svg" alt="" />
+              </picture>
+              <h3 class="title_h3">Отметь продукты</h3>
+              <p>Укажи, что есть дома<br />и сколько у тебя времени.</p>
+            </li>
+            <li>
+              <picture>
+                <source media="(max-width: 740px)" srcset="images/compare-small.svg" />
+                <img src="images/compare.svg" alt="" />
+              </picture>
+              <h3 class="title_h3">Сравни три блюда</h3>
+              <p>Выбери блюдо по фото,<br />времени и составу.</p>
+            </li>
+            <li>
+              <picture>
+                <source media="(max-width: 740px)" srcset="images/pan-small.svg" />
+                <img src="images/pan.svg" alt="" />
+              </picture>
+              <h3 class="title_h3">Готовь по шагам</h3>
+              <p>
+                Переверни карточку.<br class="mobile_only" />
+                Ви подскажет,<br class="desktop_only" />
+                что делать дальше.
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <section
+          class="W_container section_line O_kitchen"
+          id="kitchen"
+          aria-labelledby="kitchen-title"
+        >
+          <form class="M_dinner_form">
+            <h2 class="title_h2" id="kitchen-title">Что есть на кухне?</h2>
+            <p class="text_m_medium">Отметь продукты, которые есть дома.</p>
+            <input
+              class="A_search_input"
+              type="search"
+              placeholder="Найти продукт"
+              aria-label="Найти продукт"
+              autocomplete="off"
+            />
+            <div class="C_products" role="group" aria-label="Продукты"></div>
+            <p class="M_no_product" hidden>
+              Такого продукта в списке нет.
+              <button type="button" class="A_text_link">Показать все</button>
+            </p>
+            <fieldset>
+              <legend>Время на готовку</legend>
+              <div class="C_options">
+                <label>
+                  <input type="radio" name="time" value="10" checked />
+                  <span>10 мин</span>
+                </label>
+                <label>
+                  <input type="radio" name="time" value="20" />
+                  <span>20 мин</span>
+                </label>
+                <label>
+                  <input type="radio" name="time" value="30" />
+                  <span>30 мин</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Как готовить</legend>
+              <div class="C_options">
+                <label>
+                  <input type="radio" name="method" value="any" checked />
+                  <span>Любой способ</span>
+                </label>
+                <label>
+                  <input type="radio" name="method" value="cold" />
+                  <span>Без плиты</span>
+                </label>
+              </div>
+            </fieldset>
+            <aside class="M_tip">
+              <img src="images/vi-cup.svg" alt="Ви" />
+              <p>Если плиты нет, выбери фильтр «Без плиты».</p>
+            </aside>
+            <button class="A_button" type="submit">Подобрать ужин</button>
+          </form>
+          <div
+            class="O_slider"
+            role="region"
+            aria-label="Рецепты"
+            aria-roledescription="карусель"
+          >
+            <div class="W_card"></div>
+            <div class="M_slider_controls">
+              <button class="A_previous" aria-label="Предыдущий рецепт"></button>
+              <div class="C_slider_dots"></div>
+              <button class="A_next" aria-label="Следующий рецепт"></button>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="recipes"
+          class="W_container section_line O_recipes"
+          aria-labelledby="recipes-title"
+        >
+          <h2 class="title_h2" id="recipes-title" tabindex="-1" aria-live="polite">
+            Три идеи на ужин
+          </h2>
+          <div class="C_dishes"></div>
+          <div class="M_no_recipes" hidden>
+            <p></p>
+            <a class="A_text_link" href="#kitchen">Изменить выбор</a>
+            <button type="button" class="A_text_link reset_filters">Сбросить фильтры</button>
+          </div>
+        </section>
+
+        <section class="W_container section_line O_invitation">
+          <div>
+            <h2 class="title_h2">
+              Любимые рецепты<br class="mobile_only" />
+              под рукой
+            </h2>
+            <p>
+              Нажми «Сохранить», чтобы вернуться<br class="mobile_only" />
+              к блюду после пар.
+            </p>
+          </div>
+          <a class="A_button" href="#collection">Открыть коллекцию</a>
+        </section>
+
+        <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<footer class="O_footer W_container section_line">
+  <a href="#top" aria-label="WAWAWi, наверх"><img src="images/wordmark.svg" alt="WAWAWi" /></a>
+  <ul>
+    <li>Александр Рязанцев</li>
+    <li>Анастасия Шумилова</li>
+    <li>Светлана Худайнатова</li>
+  </ul>
+  <a href="#top">Наверх ↑</a>
+</footer>
+
+      </div>
+
+      <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<section id="detail" class="O_recipe W_container" hidden aria-label="Рецепт">
+  <a class="A_back_link" href="#kitchen">←&nbsp; К подбору</a>
+  <div class="W_card"></div>
+  <div class="M_recipe_heading">
+    <h1 class="title_h1"></h1>
+    <p class="A_recipe_info"></p>
+    <p class="A_ingredients"></p>
+  </div>
+  <aside class="M_tip">
+    <picture>
+      <source media="(max-width: 740px)" srcset="images/vi-cup.svg" />
+      <img src="images/vi-big.svg" alt="Ви" />
+    </picture>
+    <p></p>
+  </aside>
+  <button class="A_button" type="button" data-flip>Готовить по шагам</button>
+  <button class="A_save_button" type="button"></button>
+  <a class="A_another_link" href="#recipes">Другой рецепт&nbsp; →</a>
+</section>
+
+      <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<section id="collection" class="O_collection W_container" hidden aria-label="Коллекция">
+  <a class="A_back_link" href="#kitchen">←&nbsp; К подбору</a>
+  <h1 class="title_h1">Коллекция</h1>
+  <div class="C_dishes"></div>
+  <div class="M_empty" hidden>
+    <img src="images/vi-empty.svg" alt="Ви в чашке" />
+    <h2 class="title_h2">Пока здесь пусто</h2>
+    <p>Нажми «Сохранить» в рецепте, и он появится здесь.</p>
+  </div>
+</section>
+
+    </main>
+    <p id="status" role="status" class="visually_hidden"></p>
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<template id="dish-template">
+  <article class="M_dish">
+    <a>
+      <img alt="" />
+      <h3 class="title_h3"></h3>
+    </a>
+    <div>
+      <span class="A_time"></span>
+      <button type="button" class="A_save_button"></button>
+    </div>
+  </article>
+</template>
+
+    <!-- ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. -->
+<template id="card-template">
+  <button type="button" class="O_recipe_card" data-flip aria-pressed="false">
+    <span class="M_card_front">
+      <img class="A_card_photo" alt="" />
+      <span class="A_card_title"></span>
+      <span class="A_card_number"></span>
+      <span class="M_card_info">
+        <span class="A_time"></span>
+        <span class="A_method"></span>
+        <span class="A_turn"></span>
+      </span>
+      <span class="C_stickers"></span>
+    </span>
+    <span class="M_card_back" aria-hidden="true">
+      <strong></strong>
+      <span class="A_amount"></span>
+      <span class="C_instructions"></span>
+      <span class="M_portion">
+        <img src="images/wordmark.svg" alt="WAWAWi" />
+        1 порция
+        <span class="A_turn"></span>
+      </span>
+    </span>
+  </button>
+</template>
+
+    <noscript>Включи JavaScript, чтобы выбрать продукты и открыть рецепты.</noscript>
+  </body>
+</html>
