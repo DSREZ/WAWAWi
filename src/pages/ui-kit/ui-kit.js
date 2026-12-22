@@ -1,4 +1,4 @@
-// ИИ: Codex добавил интерактивные примеры UI-кита. Запись №5 в README.
+// ИИ: Codex. Компоненты UI-кита и навигация. Записи №5 и №7 в README.
 import './ui-kit.css';
 import { recipes, products } from '../recipes/recipesData.js';
 import { initSlider } from '../../javascripts/slider.js';
@@ -17,6 +17,9 @@ function navigation() {
   menu.addEventListener('click', () => toggle(!nav.classList.contains('is-open')));
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !menu.contains(event.target)) toggle(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('is-open')) {
@@ -62,8 +65,8 @@ const colors = [
   ['tofu', 'Тофу', 'Подсказки'],
   ['yellow', 'Желток', 'Выбор продуктов'],
   ['coral', 'Коралл', 'Акценты'],
-  ['green', 'Зелень', 'Выделение текста'],
-  ['ink', 'Чернила', 'Текст и кнопки']
+  ['green', 'Матча', 'Выделение текста'],
+  ['ink', 'Нори', 'Текст и кнопки']
 ];
 const states = [
   ['#414D40', 'Кнопка', 'Наведение'],
@@ -139,7 +142,7 @@ function switcher(selector, onChange) {
 const scale = [
   ['Заголовок H1', 'Ужин дома', 900, [92, 96, -0.045], [50, 64, -0.04]],
   ['Заголовок H2', 'Как это работает', 900, [56, 66, -0.04], [33, 40, -0.02]],
-  ['Заголовок H3', 'Отметь продукты', 900, [33, 43, -0.03], [23, 29, 0]],
+  ['Заголовок H3', 'Отметь продукты', 900, [33, 43, -0.03], [23, 29, -0.025]],
   ['Название блюда', 'Яичница с томатом', 900, [20, 26, 0], [20, 26, 0]],
   ['Вводный текст', 'Что приготовить на ужин?', 500, [22, 32, -0.01], [17, 24, -0.01]],
   ['Основной текст', 'Ви тоже учится готовить.', 500, [16, 24, -0.01], [16, 24, -0.01]],
@@ -221,12 +224,12 @@ function setSave(button, saved) {
   button.textContent = saved ? 'В коллекции' : 'Сохранить';
 }
 
-function demo() {
+function recipeExamples() {
   const grid = find('#recipes .C_dishes');
   const reset = find('#reset-selection');
   const empty = find('#empty-toggle');
   const collection = find('.M_kit_collection');
-  // Меняем только демонстрационные карточки, не затрагивая localStorage сайта.
+  // Коллекция UI-кита хранится в памяти до перезагрузки страницы.
   const saved = new Set(['eggs']);
 
   function sync() {
@@ -237,14 +240,14 @@ function demo() {
       setSave(button, saved.has(id));
       button.setAttribute(
         'aria-label',
-        (saved.has(id) ? 'Убрать из демоколлекции' : 'Сохранить') +
+        (saved.has(id) ? 'Убрать из коллекции' : 'Сохранить') +
           ' «' +
           tile.querySelector('h3').textContent +
           '»'
       );
     });
     reset.hidden = !grid.childElementCount;
-    empty.textContent = saved.size ? 'Очистить' : 'Вернуть пример';
+    empty.textContent = saved.size ? 'Очистить' : 'Вернуть яичницу';
     collection.replaceChildren();
     if (!saved.size) {
       collection.innerHTML =
@@ -333,7 +336,7 @@ palette(find('.C_swatch_list'), colors);
 palette(find('.C_swatch_list.compact'), states);
 typography();
 controls();
-demo();
+recipeExamples();
 assets('.C_kit_marks', [
   ['wawawi', 'Логотип'],
   ['wordmark', 'Надпись'],
