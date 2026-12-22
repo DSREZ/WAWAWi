@@ -571,7 +571,7 @@ function initKitchen(navigate) {
 }
 
 ;// ./src/index.js
-// ИИ: Codex. Навигация, переходы и фокус. Записи №1, №3, №4 и №7 в README.
+// ИИ: Codex. Навигация, переходы и фокус. Записи №1, №3, №4, №7 и №8 в README.
 
 
 
@@ -608,10 +608,27 @@ function route(animate = true) {
   const onHome = !recipe && anchor !== 'collection';
   const destination = document.getElementById(anchor);
   const section = home.contains(destination) ? destination : null;
+  if (onHome && anchor && anchor !== 'top' && !section) {
+    location.replace('404.html');
+    return;
+  }
   const homeTarget = section?.querySelector('h2') || section || document.querySelector('header');
 
   if (onHome && !home.hidden) {
-    if (animate || anchor) focusDestination(homeTarget);
+    if (animate) {
+      focusDestination(homeTarget);
+    } else if (section) {
+      // При загрузке по прямой ссылке браузер сам переходит к якорю после DOMContentLoaded.
+      window.addEventListener(
+        'load',
+        () => {
+          if (location.hash === '#' + anchor && document.activeElement === document.body) {
+            focusDestination(homeTarget);
+          }
+        },
+        { once: true }
+      );
+    }
     scrollToSection(section, animate);
     return;
   }
