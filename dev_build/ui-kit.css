@@ -1,14 +1,14 @@
-/* ИИ: Codex оформил страницу UI-кита на основе стилей WAWAWi. Запись №5 в README. */
+/* ИИ: Codex. Стили UI-кита и отступ под шапкой. Записи №5 и №7 в README. */
+html {
+  --kit-height: 92px;
+  scroll-padding-top: calc(var(--kit-height) + 10px);
+}
 .O_ui_kit {
   --muted: #65655d;
   --kit-line: 1px solid var(--line);
   --kit-gap: clamp(24px, 5vw, 92px);
   --kit-head: clamp(33px, 3.7vw, 52px);
-  --kit-height: 92px;
   --kit-ease: cubic-bezier(0.22, 0.8, 0.28, 1);
-}
-.O_ui_kit :where(section, #recipes, #messages) {
-  scroll-margin-top: calc(var(--kit-height) + 10px);
 }
 .O_ui_kit :where(h1, h2, h3, figure, dl, dd) {
   margin: 0;
@@ -917,7 +917,7 @@
   }
 }
 @media (max-width: 1120px) {
-  .O_ui_kit {
+  html {
     --kit-height: 82px;
   }
   .A_kit_logo img {
@@ -961,7 +961,7 @@
   }
 }
 @media (max-width: 970px) {
-  .O_ui_kit {
+  html {
     --kit-height: 74px;
   }
   .O_kit_header .W_container {
@@ -1040,8 +1040,10 @@
   }
 }
 @media (max-width: 740px) {
-  .O_ui_kit {
+  html {
     --kit-height: 68px;
+  }
+  .O_ui_kit {
     --kit-gap: 38px;
   }
   .O_kit_header .W_container {

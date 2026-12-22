@@ -2,7 +2,7 @@
 /******/ 	"use strict";
 
 ;// ./src/pages/recipes/recipesData.js
-// ИИ: Codex перенёс данные из Figma. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Данные рецептов по макету в Figma. Записи №1 и №3 в README.
 
 const products = {
   egg: { name: 'Яйца', missing: 'яиц', aliases: 'яйцо яиц яйцами' },
@@ -62,7 +62,7 @@ const recipes = [
 ];
 
 ;// ./src/javascripts/card.js
-// ИИ: Codex написал логику карточки. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Карточка рецепта и переход к шагам. Записи №1, №3 и №7 в README.
 
 
 
@@ -124,12 +124,21 @@ function showCard(section, recipe) {
   showSide(false);
   card.addEventListener('click', flip);
   // При смене рецепта кнопка остаётся на странице, поэтому заменяем обработчик.
-  if (action) action.onclick = flip;
+  if (action) {
+    action.onclick = () => {
+      flip();
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top >= 0 && bounds.bottom <= window.innerHeight) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+    };
+  }
   section.querySelector('.W_card').replaceChildren(card);
 }
 
 ;// ./src/javascripts/motion.js
-// ИИ: Codex написал переходы между страницами и анимацию списков. Запись №4 в README.
+// ИИ: Codex. Анимация экранов и списков. Запись №4 в README.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const easeOut = 'cubic-bezier(0.22, 0.8, 0.28, 1)';
@@ -237,8 +246,7 @@ function revealResults(section) {
 }
 
 ;// ./src/pages/collection/collection.js
-// ИИ: Codex написал сохранение рецептов. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Сохранение рецептов в браузере. Записи №1, №3 и №4 в README.
 
 
 
@@ -329,7 +337,7 @@ function initCollection(showCollection) {
 }
 
 ;// ./src/pages/recipes/recipes.js
-// ИИ: Codex написал страницу рецепта. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Заполнение страницы рецепта. Записи №1 и №3 в README.
 
 
 
@@ -348,8 +356,7 @@ function showRecipe(recipe) {
 }
 
 ;// ./src/javascripts/dishes.js
-// ИИ: Codex написал вывод списка блюд. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Список блюд. Записи №1, №3 и №4 в README.
 
 
 
@@ -375,18 +382,17 @@ function showDishes(section, recipes) {
 }
 
 ;// ./src/javascripts/slider.js
-// ИИ: Codex написал переключение блюд. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Карусель и синхронизация с подбором. Записи №1, №3, №4 и №7 в README.
 
 
 
 
 
-// В карусели блюда идут по номерам, в результатах первым остаётся тост.
-const slides = [...recipes].sort((a, b) => Number(a.number) - Number(b.number));
+let slides = [];
 let current = 0;
 
 function showSlide(index, announce = true) {
+  if (!slides.length) return;
   const slider = document.querySelector('.O_slider');
   const dots = slider.querySelectorAll('.C_slider_dots button');
   const previous = slider.querySelector('.O_recipe_card');
@@ -400,13 +406,17 @@ function showSlide(index, announce = true) {
 }
 
 function previewDinner(matches) {
-  const index = slides.findIndex(recipe => matches.includes(recipe));
-  if (index >= 0) showSlide(index, false);
-}
-
-function initSlider() {
   const slider = document.querySelector('.O_slider');
   const dots = slider.querySelector('.C_slider_dots');
+  // Порядок карточек в карусели независим от порядка в списке результатов.
+  slides = [...matches].sort((a, b) => Number(a.number) - Number(b.number));
+  dots.replaceChildren();
+  slider.hidden = !slides.length;
+  slider.querySelector('.M_slider_controls').hidden = slides.length < 2;
+  if (slider.hidden) {
+    slider.querySelector('.W_card').replaceChildren();
+    return;
+  }
 
   slides.forEach((recipe, index) => {
     const dot = document.createElement('button');
@@ -415,12 +425,17 @@ function initSlider() {
     dot.addEventListener('click', () => showSlide(index));
     dots.append(dot);
   });
+  showSlide(0, false);
+}
 
+function initSlider() {
+  const slider = document.querySelector('.O_slider');
+  const dots = slider.querySelector('.C_slider_dots');
   slider.querySelector('.A_previous').addEventListener('click', () => showSlide(current - 1));
   slider.querySelector('.A_next').addEventListener('click', () => showSlide(current + 1));
 
   slider.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (slides.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const onCard = event.target.closest('.O_recipe_card');
     showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -428,12 +443,11 @@ function initSlider() {
     if (dots.contains(event.target)) dots.children[current].focus({ preventScroll: true });
   });
 
-  showSlide(0, false);
+  previewDinner(recipes);
 }
 
 ;// ./src/javascripts/kitchen.js
-// ИИ: Codex написал поиск и подбор ужина. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Поиск, фильтрация и управление с клавиатуры. Записи №1, №3, №4 и №7 в README.
 
 
 
@@ -467,6 +481,7 @@ function createProductButton(id, product) {
 function initSearch(form, grid) {
   const search = form.querySelector('input[type="search"]');
   const empty = form.querySelector('.M_no_product');
+  const clear = empty.querySelector('button');
 
   function filterProducts() {
     const query = search.value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -480,7 +495,13 @@ function initSearch(form, grid) {
 
   const animateSearch = () => filterGrid(grid, filterProducts);
   search.addEventListener('input', animateSearch);
-  empty.querySelector('button').addEventListener('click', () => {
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !search.value.trim()) return;
+    event.preventDefault();
+    const first = grid.querySelector('button:not([hidden])');
+    (first || clear).focus();
+  });
+  clear.addEventListener('click', () => {
     search.value = '';
     animateSearch();
     search.focus();
@@ -512,8 +533,8 @@ function pickDinner(form, results) {
   showDishes(results, matches);
   const empty = results.querySelector('.M_no_recipes');
   empty.hidden = matches.length > 0;
-  if (matches.length) previewDinner(matches);
-  else empty.querySelector('p').textContent = missingProducts(available);
+  if (!matches.length) empty.querySelector('p').textContent = missingProducts(available);
+  previewDinner(matches);
 }
 
 function initKitchen(navigate) {
@@ -550,8 +571,7 @@ function initKitchen(navigate) {
 }
 
 ;// ./src/index.js
-// ИИ: Codex написал переключение экранов. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Навигация, переходы и фокус. Записи №1, №3, №4 и №7 в README.
 
 
 
@@ -574,7 +594,11 @@ function showCollection() {
   collection.querySelector('.M_empty').hidden = list.length > 0;
 }
 
-// На главной прокручиваем страницу. При смене экрана сразу показываем нужный раздел.
+function focusDestination(target) {
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+}
+
 function route(animate = true) {
   const home = document.querySelector('#home');
   const detail = document.querySelector('#detail');
@@ -584,8 +608,10 @@ function route(animate = true) {
   const onHome = !recipe && anchor !== 'collection';
   const destination = document.getElementById(anchor);
   const section = home.contains(destination) ? destination : null;
+  const homeTarget = section?.querySelector('h2') || section || document.querySelector('header');
 
   if (onHome && !home.hidden) {
+    if (animate || anchor) focusDestination(homeTarget);
     scrollToSection(section, animate);
     return;
   }
@@ -607,6 +633,7 @@ function route(animate = true) {
       document.title = 'WAWAWi — Ужин из того, что есть дома';
     }
 
+    focusDestination(onHome ? homeTarget : recipe ? detail : collection);
     scrollToSection(section, false);
   }
 

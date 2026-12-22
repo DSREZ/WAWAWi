@@ -1,4 +1,4 @@
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Сброс браузерных стилей. Записи №1 и №3 в README. */
 
 body,
 .title_h1,
@@ -26,7 +26,7 @@ ol {
   list-style: none;
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Шрифты и типографика. Записи №1 и №3 в README. */
 
 @font-face {
   font-family: 'Zen Maru Gothic';
@@ -71,7 +71,7 @@ body {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Цвета и параметры сетки. Записи №1 и №3 в README. */
 
 :root {
   --paper: #faf6f0;
@@ -104,8 +104,7 @@ body {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
-/* ИИ: Codex изменил стили переходов. Запись №4 в README. */
+/* ИИ: Codex. Базовые элементы управления. Записи №1, №3 и №4 в README. */
 
 button,
 input,
@@ -342,7 +341,7 @@ input:checked + span::before {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Шапка, слайдер и подвал. Записи №1 и №3 в README. */
 
 .O_header {
   display: grid;
@@ -452,7 +451,7 @@ input:checked + span::before {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Составные элементы интерфейса. Записи №1 и №3 в README. */
 
 .M_navigation_menu {
   display: flex;
@@ -716,7 +715,7 @@ form .A_button {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Сетки и списки. Записи №1 и №3 в README. */
 
 .C_steps,
 .C_dishes {
@@ -961,8 +960,7 @@ form .A_button {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
-/* ИИ: Codex изменил стили переходов. Запись №4 в README. */
+/* ИИ: Codex. Общие правила вёрстки. Записи №1, №3 и №4 в README. */
 
 * {
   box-sizing: border-box;
@@ -1025,9 +1023,9 @@ form .A_button {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Порядок подключения стилей. Записи №1 и №3 в README. */
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Адаптивная вёрстка главной. Записи №1 и №3 в README. */
 
 .O_hero,
 .O_about {
@@ -1407,7 +1405,7 @@ img[data-food='eggs'] {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Стили страницы рецепта. Записи №1 и №3 в README. */
 
 .O_recipe {
   padding: 51px min(5.83vw, 70px) 64px min(2.22vw, 32px);
@@ -1604,7 +1602,7 @@ img[data-food='eggs'] {
   }
 }
 
-/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex. Стили коллекции. Записи №1 и №3 в README. */
 
 .O_collection {
   padding: 46px 0;
@@ -1669,7 +1667,7 @@ img[data-food='eggs'] {
   }
 }
 
-/* ИИ: Codex добавил анимации интерфейса. Запись №4 в README. */
+/* ИИ: Codex. Анимации интерфейса. Запись №4 в README. */
 
 @media (prefers-reduced-motion: no-preference) {
   :root {

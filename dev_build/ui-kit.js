@@ -2,7 +2,7 @@
 /******/ 	"use strict";
 
 ;// ./src/pages/recipes/recipesData.js
-// ИИ: Codex перенёс данные из Figma. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Данные рецептов по макету в Figma. Записи №1 и №3 в README.
 
 const products = {
   egg: { name: 'Яйца', missing: 'яиц', aliases: 'яйцо яиц яйцами' },
@@ -62,7 +62,7 @@ const recipes = [
 ];
 
 ;// ./src/javascripts/card.js
-// ИИ: Codex написал логику карточки. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Карточка рецепта и переход к шагам. Записи №1, №3 и №7 в README.
 
 
 
@@ -124,12 +124,21 @@ function showCard(section, recipe) {
   showSide(false);
   card.addEventListener('click', flip);
   // При смене рецепта кнопка остаётся на странице, поэтому заменяем обработчик.
-  if (action) action.onclick = flip;
+  if (action) {
+    action.onclick = () => {
+      flip();
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top >= 0 && bounds.bottom <= window.innerHeight) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+    };
+  }
   section.querySelector('.W_card').replaceChildren(card);
 }
 
 ;// ./src/javascripts/motion.js
-// ИИ: Codex написал переходы между страницами и анимацию списков. Запись №4 в README.
+// ИИ: Codex. Анимация экранов и списков. Запись №4 в README.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const easeOut = 'cubic-bezier(0.22, 0.8, 0.28, 1)';
@@ -237,18 +246,17 @@ function revealResults(section) {
 }
 
 ;// ./src/javascripts/slider.js
-// ИИ: Codex написал переключение блюд. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Карусель и синхронизация с подбором. Записи №1, №3, №4 и №7 в README.
 
 
 
 
 
-// В карусели блюда идут по номерам, в результатах первым остаётся тост.
-const slides = [...recipes].sort((a, b) => Number(a.number) - Number(b.number));
+let slides = [];
 let current = 0;
 
 function showSlide(index, announce = true) {
+  if (!slides.length) return;
   const slider = document.querySelector('.O_slider');
   const dots = slider.querySelectorAll('.C_slider_dots button');
   const previous = slider.querySelector('.O_recipe_card');
@@ -262,13 +270,17 @@ function showSlide(index, announce = true) {
 }
 
 function previewDinner(matches) {
-  const index = slides.findIndex(recipe => matches.includes(recipe));
-  if (index >= 0) showSlide(index, false);
-}
-
-function initSlider() {
   const slider = document.querySelector('.O_slider');
   const dots = slider.querySelector('.C_slider_dots');
+  // Порядок карточек в карусели независим от порядка в списке результатов.
+  slides = [...matches].sort((a, b) => Number(a.number) - Number(b.number));
+  dots.replaceChildren();
+  slider.hidden = !slides.length;
+  slider.querySelector('.M_slider_controls').hidden = slides.length < 2;
+  if (slider.hidden) {
+    slider.querySelector('.W_card').replaceChildren();
+    return;
+  }
 
   slides.forEach((recipe, index) => {
     const dot = document.createElement('button');
@@ -277,12 +289,17 @@ function initSlider() {
     dot.addEventListener('click', () => showSlide(index));
     dots.append(dot);
   });
+  showSlide(0, false);
+}
 
+function initSlider() {
+  const slider = document.querySelector('.O_slider');
+  const dots = slider.querySelector('.C_slider_dots');
   slider.querySelector('.A_previous').addEventListener('click', () => showSlide(current - 1));
   slider.querySelector('.A_next').addEventListener('click', () => showSlide(current + 1));
 
   slider.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (slides.length < 2 || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const onCard = event.target.closest('.O_recipe_card');
     showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
@@ -290,14 +307,13 @@ function initSlider() {
     if (dots.contains(event.target)) dots.children[current].focus({ preventScroll: true });
   });
 
-  showSlide(0, false);
+  previewDinner(recipes);
 }
 
 ;// ./src/pages/collection/collection.js
 /* unused harmony import specifier */ var collection_recipes;
 /* unused harmony import specifier */ var collection_changeView;
-// ИИ: Codex написал сохранение рецептов. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Сохранение рецептов в браузере. Записи №1, №3 и №4 в README.
 
 
 
@@ -388,8 +404,7 @@ function initCollection(showCollection) {
 }
 
 ;// ./src/javascripts/dishes.js
-// ИИ: Codex написал вывод списка блюд. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Список блюд. Записи №1, №3 и №4 в README.
 
 
 
@@ -415,8 +430,7 @@ function showDishes(section, recipes) {
 }
 
 ;// ./src/javascripts/kitchen.js
-// ИИ: Codex написал поиск и подбор ужина. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Поиск, фильтрация и управление с клавиатуры. Записи №1, №3, №4 и №7 в README.
 
 
 
@@ -450,6 +464,7 @@ function createProductButton(id, product) {
 function initSearch(form, grid) {
   const search = form.querySelector('input[type="search"]');
   const empty = form.querySelector('.M_no_product');
+  const clear = empty.querySelector('button');
 
   function filterProducts() {
     const query = search.value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -463,7 +478,13 @@ function initSearch(form, grid) {
 
   const animateSearch = () => filterGrid(grid, filterProducts);
   search.addEventListener('input', animateSearch);
-  empty.querySelector('button').addEventListener('click', () => {
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !search.value.trim()) return;
+    event.preventDefault();
+    const first = grid.querySelector('button:not([hidden])');
+    (first || clear).focus();
+  });
+  clear.addEventListener('click', () => {
     search.value = '';
     animateSearch();
     search.focus();
@@ -495,8 +516,8 @@ function pickDinner(form, results) {
   showDishes(results, matches);
   const empty = results.querySelector('.M_no_recipes');
   empty.hidden = matches.length > 0;
-  if (matches.length) previewDinner(matches);
-  else empty.querySelector('p').textContent = missingProducts(available);
+  if (!matches.length) empty.querySelector('p').textContent = missingProducts(available);
+  previewDinner(matches);
 }
 
 function initKitchen(navigate) {
@@ -533,7 +554,7 @@ function initKitchen(navigate) {
 }
 
 ;// ./src/pages/ui-kit/ui-kit.js
-// ИИ: Codex добавил интерактивные примеры UI-кита. Запись №5 в README.
+// ИИ: Codex. Компоненты UI-кита и навигация. Записи №5 и №7 в README.
 
 
 
@@ -552,6 +573,9 @@ function navigation() {
   menu.addEventListener('click', () => toggle(!nav.classList.contains('is-open')));
   document.addEventListener('click', event => {
     if (!menu.contains(event.target)) toggle(false);
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !menu.contains(event.target)) toggle(false);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('is-open')) {
@@ -597,8 +621,8 @@ const colors = [
   ['tofu', 'Тофу', 'Подсказки'],
   ['yellow', 'Желток', 'Выбор продуктов'],
   ['coral', 'Коралл', 'Акценты'],
-  ['green', 'Зелень', 'Выделение текста'],
-  ['ink', 'Чернила', 'Текст и кнопки']
+  ['green', 'Матча', 'Выделение текста'],
+  ['ink', 'Нори', 'Текст и кнопки']
 ];
 const states = [
   ['#414D40', 'Кнопка', 'Наведение'],
@@ -674,7 +698,7 @@ function switcher(selector, onChange) {
 const scale = [
   ['Заголовок H1', 'Ужин дома', 900, [92, 96, -0.045], [50, 64, -0.04]],
   ['Заголовок H2', 'Как это работает', 900, [56, 66, -0.04], [33, 40, -0.02]],
-  ['Заголовок H3', 'Отметь продукты', 900, [33, 43, -0.03], [23, 29, 0]],
+  ['Заголовок H3', 'Отметь продукты', 900, [33, 43, -0.03], [23, 29, -0.025]],
   ['Название блюда', 'Яичница с томатом', 900, [20, 26, 0], [20, 26, 0]],
   ['Вводный текст', 'Что приготовить на ужин?', 500, [22, 32, -0.01], [17, 24, -0.01]],
   ['Основной текст', 'Ви тоже учится готовить.', 500, [16, 24, -0.01], [16, 24, -0.01]],
@@ -756,12 +780,12 @@ function setSave(button, saved) {
   button.textContent = saved ? 'В коллекции' : 'Сохранить';
 }
 
-function demo() {
+function recipeExamples() {
   const grid = find('#recipes .C_dishes');
   const reset = find('#reset-selection');
   const empty = find('#empty-toggle');
   const collection = find('.M_kit_collection');
-  // Меняем только демонстрационные карточки, не затрагивая localStorage сайта.
+  // Коллекция UI-кита хранится в памяти до перезагрузки страницы.
   const saved = new Set(['eggs']);
 
   function sync() {
@@ -772,14 +796,14 @@ function demo() {
       setSave(button, saved.has(id));
       button.setAttribute(
         'aria-label',
-        (saved.has(id) ? 'Убрать из демоколлекции' : 'Сохранить') +
+        (saved.has(id) ? 'Убрать из коллекции' : 'Сохранить') +
           ' «' +
           tile.querySelector('h3').textContent +
           '»'
       );
     });
     reset.hidden = !grid.childElementCount;
-    empty.textContent = saved.size ? 'Очистить' : 'Вернуть пример';
+    empty.textContent = saved.size ? 'Очистить' : 'Вернуть яичницу';
     collection.replaceChildren();
     if (!saved.size) {
       collection.innerHTML =
@@ -868,7 +892,7 @@ palette(find('.C_swatch_list'), colors);
 palette(find('.C_swatch_list.compact'), states);
 typography();
 controls();
-demo();
+recipeExamples();
 assets('.C_kit_marks', [
   ['wawawi', 'Логотип'],
   ['wordmark', 'Надпись'],

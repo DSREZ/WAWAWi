@@ -1,4 +1,4 @@
-/* ИИ: Codex адаптировал фирменные макеты WAWAWi для страницы стайлгайда. */
+/* ИИ: Codex. Стили стайлгайда и адаптация галереи. Записи №6 и №7 в README. */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: var(--masthead);
@@ -530,7 +530,7 @@ html {
   color: #fffaf1;
   border-top-left-radius: var(--radius);
 }
-[data-tone='matcha'] small {
+[data-tone='matcha'] :is(span, small) {
   font-size: max(19px, 1em);
   font-weight: 700;
 }
@@ -965,6 +965,8 @@ html:has(.O_lightbox[open]) {
 }
 .O_lightbox img {
   width: 100%;
+  max-height: calc(100vh - 106px);
+  max-height: calc(100dvh - 106px);
   aspect-ratio: 16/9;
   border-radius: 14px;
   object-fit: contain;
@@ -1296,9 +1298,6 @@ html:has(.O_lightbox[open]) {
   [data-tone='matcha'] {
     border-radius: 0;
   }
-  [data-tone='matcha'] small {
-    font-size: 16px;
-  }
   .M_zen,
   .M_manrope {
     padding: 28px 6%;
@@ -1373,6 +1372,8 @@ html:has(.O_lightbox[open]) {
     bottom: 31px;
     font-size: 14px;
   }
+}
+@media (max-width: 740px) and (min-height: 600px) {
   .A_exit {
     top: -58px;
     right: 0;
