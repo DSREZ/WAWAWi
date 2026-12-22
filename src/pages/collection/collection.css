@@ -1,0 +1,64 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+.O_collection {
+  padding: 46px 0;
+}
+.O_collection .title_h1 {
+  margin: 20px 0 48px;
+}
+.O_collection .M_dish img {
+  height: clamp(182px, 18.5vw, 244px);
+}
+.M_empty {
+  text-align: center;
+}
+.M_empty img {
+  margin: 0 auto 26px;
+}
+.M_empty .title_h2 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+.M_empty p {
+  font-size: 20px;
+}
+@media (max-width: 740px) {
+  .O_collection .M_dish img {
+    height: clamp(130px, 37.95vw, 205px);
+  }
+  .O_collection .M_dish .A_save_button {
+    width: 154px;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .O_collection .M_dish > div {
+    padding: 8px 16px 16px;
+  }
+  .O_collection .M_dish .title_h3 {
+    padding-top: 16px;
+  }
+  .O_collection .C_dishes {
+    gap: 18px;
+  }
+  .O_collection {
+    padding: 9px 0 36px;
+  }
+  .O_collection .title_h1 {
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: 0;
+    margin: 11px 0 24px;
+  }
+  .M_empty {
+    padding-top: 35px;
+  }
+  .M_empty img {
+    width: 96px;
+  }
+  .M_empty .title_h2 {
+    font-size: 32px;
+  }
+  .M_empty p {
+    font-size: 16px;
+  }
+}
