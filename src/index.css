@@ -1,0 +1,379 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+.O_hero,
+.O_about {
+  position: relative;
+  overflow: clip;
+}
+.O_hero {
+  margin-top: calc(-28px - clamp(63.67px, 6.61538vw, 86px));
+  min-height: clamp(640px, 58vw, 800px);
+  padding: clamp(166px, 15vw, 210px) 0 90px;
+}
+.O_hero .W_container {
+  position: relative;
+  z-index: 1;
+}
+.O_hero .title_h1 {
+  font-size: clamp(60px, 6.65vw, 92px);
+  line-height: 1.045;
+  letter-spacing: -0.045em;
+  margin-left: -0.054em;
+}
+.O_hero .title_h1 span {
+  display: inline-block;
+  position: relative;
+  margin-left: 0.102em;
+}
+.O_hero .title_h1 span::after {
+  content: '';
+  position: absolute;
+  width: 2.71em;
+  height: 1.25em;
+  left: 52.5%;
+  top: 76%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  background: url('./images/ring.svg') center / contain no-repeat;
+}
+.O_hero p,
+.W_about_text > p:first-of-type {
+  font-size: clamp(17px, 1.65vw, 22px);
+  line-height: 1.455;
+  letter-spacing: -0.01em;
+}
+.O_hero p {
+  margin-top: clamp(42px, 3.75vw, 53px);
+}
+.C_hero_actions {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  margin-top: 49px;
+}
+.O_hero .A_button {
+  width: 239px;
+}
+.A_hero_image,
+.A_chef_image {
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+.A_hero_image {
+  right: 0;
+  width: min(41vw, 590px);
+}
+.A_hero_image img,
+.A_chef_image img {
+  width: 100%;
+}
+.O_about .W_container {
+  min-height: clamp(520px, 46vw, 640px);
+  padding: clamp(66px, 7vw, 95px) 0 60px;
+}
+.A_chef_image {
+  left: 0;
+  width: min(43vw, 606px);
+}
+.W_about_text {
+  margin-left: 52.58%;
+}
+.W_about_text .title_h2 {
+  font-size: clamp(45px, 4.6vw, 64px);
+  line-height: 1.078125;
+  margin-bottom: 35px;
+}
+.M_example {
+  margin-top: clamp(40px, 5vw, 72px);
+  font-size: clamp(26px, 2.65vw, 36px);
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.M_example strong {
+  font-weight: inherit;
+}
+@media (min-width: 741px) {
+  .M_example {
+    color: var(--green);
+  }
+  .M_example::first-line {
+    color: var(--ink);
+  }
+}
+.O_how {
+  min-height: 500px;
+  padding: 60px 0 70px;
+}
+.O_kitchen {
+  min-height: 920px;
+  display: grid;
+  grid-template-columns: 45% 45.33%;
+  justify-content: space-between;
+  align-items: start;
+  padding: 84px 0 88px;
+}
+.O_kitchen .title_h2 {
+  margin-bottom: 30px;
+}
+.O_recipes {
+  padding-block: 60px 99px;
+}
+.O_recipes .title_h2 {
+  margin-bottom: 60px;
+  outline: none;
+}
+img[data-food='toast'],
+img[data-food='tomato'] {
+  object-position: center 50%;
+}
+img[data-food='eggs'] {
+  object-position: center 50%;
+}
+.O_invitation {
+  min-height: 319px;
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 0 80px;
+}
+.O_invitation .title_h2 {
+  font-size: clamp(35px, 4vw, 54px);
+  line-height: 1.24;
+}
+.O_invitation p {
+  margin-top: 23px;
+  font-size: clamp(16px, 1.6vw, 21px);
+  line-height: 32px;
+}
+.O_invitation .A_button {
+  width: 279px;
+  flex: none;
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  .O_hero p {
+    max-width: 51%;
+  }
+  .O_kitchen {
+    grid-template-columns: 48% 48%;
+    min-height: 0;
+    padding: 70px 0;
+  }
+  .O_how {
+    min-height: 0;
+  }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .O_hero {
+    margin-top: -86px;
+    padding-block: 146px 76px;
+    min-height: 550px;
+  }
+  .O_hero .title_h1 {
+    font-size: 6.95vw;
+  }
+  .O_hero p {
+    max-width: 57%;
+  }
+  .O_hero .A_button {
+    width: 185px;
+  }
+  .O_hero .A_button {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .C_hero_actions {
+    gap: 18px;
+    margin-top: 32px;
+  }
+  .W_about_text {
+    margin-left: 48%;
+  }
+  .W_about_text .title_h2 {
+    font-size: 41px;
+  }
+  .M_example {
+    font-size: 24px;
+  }
+  .O_kitchen {
+    grid-template-columns: 49% 49%;
+  }
+  .O_kitchen .title_h2 {
+    font-size: 36px;
+  }
+  .O_invitation .A_button {
+    width: 222px;
+  }
+}
+@media (max-width: 740px) {
+  .O_hero,
+  .O_about {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .O_hero .W_container,
+  .O_about .W_container {
+    margin-inline: max(20px, (100% - 480px) / 2);
+  }
+  .O_hero {
+    margin-top: 0;
+    min-height: 0;
+    padding: 20.4px 0 0;
+  }
+  .O_hero .title_h1 {
+    font-size: clamp(40px, 12.82vw, 58px);
+    line-height: 1.28;
+    letter-spacing: -0.04em;
+    margin: -0.11em 0 0;
+  }
+  .O_hero .title_h1 span {
+    margin-left: 0.35em;
+  }
+  .O_hero .title_h1 span::after {
+    width: 3.03em;
+    height: 1.4em;
+    top: 61%;
+    left: 52%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+    background-image: url('./images/ring-small.svg');
+  }
+  .O_hero p,
+  .W_about_text > p:first-of-type {
+    font-size: 17px;
+    line-height: 24px;
+    letter-spacing: -0.009em;
+  }
+  .O_hero p {
+    margin-top: 26.5px;
+    letter-spacing: -0.0105em;
+  }
+  .C_hero_actions {
+    flex-direction: column;
+    margin-top: 23px;
+    gap: 5px;
+  }
+  .O_hero .A_button {
+    width: 100%;
+  }
+  .A_hero_image,
+  .A_chef_image {
+    position: static;
+  }
+  .A_hero_image {
+    width: min(76.923%, 338px);
+    margin: -5px 0 0 auto;
+  }
+  .W_about_text {
+    margin: 0;
+  }
+  .O_about .W_container {
+    min-height: 0;
+    padding: 49px 0 0;
+  }
+  .W_about_text .title_h2 {
+    font-size: 39px;
+    line-height: 41px;
+    letter-spacing: -0.03em;
+    margin: 0 0 23px;
+  }
+  .M_example {
+    font-size: clamp(20px, 6.41vw, 28px);
+    line-height: 1.2;
+    margin-top: 29px;
+    letter-spacing: -0.021em;
+  }
+  .M_example strong {
+    color: var(--green);
+  }
+  .A_chef_image {
+    width: min(100%, 440px);
+    margin-top: 48px;
+  }
+  .O_how {
+    min-height: 0;
+    padding: 39px 0 42px;
+  }
+  .O_kitchen {
+    display: block;
+    min-height: 0;
+    padding: 42px 0;
+  }
+  .O_kitchen .title_h2 {
+    font-size: 32px;
+    line-height: 38px;
+    margin: 0 0 8px;
+    letter-spacing: 0;
+  }
+  .text_m_medium {
+    display: block !important;
+    font-size: 15px;
+    line-height: 22px;
+    margin-bottom: 22px;
+    letter-spacing: normal;
+  }
+  .O_kitchen .M_tip {
+    display: flex !important;
+    margin-top: 22px;
+  }
+  .O_recipes {
+    padding: 38px 0 42px;
+  }
+  .O_recipes .title_h2 {
+    margin-bottom: 27px;
+  }
+  .O_recipes .M_dish > div {
+    padding-right: 33px;
+  }
+  .O_invitation {
+    display: block;
+    min-height: 0;
+    padding: 40px 0 42px;
+  }
+  .O_invitation .title_h2 {
+    font-size: 35px;
+    line-height: 39px;
+    letter-spacing: -0.024em;
+  }
+  .O_invitation p {
+    font-size: 16px;
+    line-height: 23px;
+    letter-spacing: -0.009em;
+    margin-top: 19px;
+  }
+  .O_invitation .A_button {
+    margin-top: 24px;
+    width: 100%;
+  }
+}
+@media (max-width: 385px) {
+  .O_hero .W_container,
+  .O_about .W_container {
+    margin-inline: 16px;
+  }
+  .O_hero .title_h1 {
+    font-size: 12.55vw;
+  }
+  .O_hero p,
+  .W_about_text > p:first-of-type {
+    font-size: clamp(15px, 4.35vw, 17px);
+    line-height: 1.46;
+  }
+  .W_about_text > p:first-of-type br.mobile_only,
+  .C_steps br,
+  .O_invitation br.mobile_only {
+    display: none !important;
+  }
+  .O_recipes .M_dish > div {
+    padding-right: 16px;
+  }
+  .W_about_text .title_h2 {
+    font-size: 35px;
+  }
+  .O_kitchen .title_h2 {
+    font-size: 29px;
+  }
+  .O_invitation .title_h2 {
+    font-size: 31px;
+    line-height: 1.15;
+  }
+}
