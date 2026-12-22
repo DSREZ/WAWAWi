@@ -1,4 +1,4 @@
-// ИИ: Codex настроил сборку для публикации. Запись №3 в README.
+// ИИ: Codex. Сборка для публикации. Запись №3 в README.
 const common = require('./webpack.common.js');
 
 module.exports = {

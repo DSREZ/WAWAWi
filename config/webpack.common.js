@@ -1,11 +1,10 @@
-// ИИ: Codex настроил сборку проекта. Запись №3 в README.
+// ИИ: Codex. Сборка сайта, UI-кита и стайлгайда. Записи №3, №5 и №6 в README.
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  // ИИ: Codex добавил отдельную точку входа для UI-кита. Запись №5 в README.
   entry: {
     index: './src/index.js',
     'ui-kit': './src/pages/ui-kit/ui-kit.js',

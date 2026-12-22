@@ -1,4 +1,4 @@
-// ИИ: Codex настроил локальный запуск. Запись №3 в README.
+// ИИ: Codex. Сервер разработки. Запись №3 в README.
 const common = require('./webpack.common.js');
 
 module.exports = {
