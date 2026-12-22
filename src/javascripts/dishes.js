@@ -1,5 +1,4 @@
-// ИИ: Codex написал вывод списка блюд. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Список блюд. Записи №1, №3 и №4 в README.
 
 import { updateSaveButton } from '../pages/collection/collection.js';
 

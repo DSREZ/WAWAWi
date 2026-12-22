@@ -1,5 +1,4 @@
-// ИИ: Codex написал поиск и подбор ужина. Запись №1 в README. Структура модулей — запись №3.
-// ИИ: Codex добавил анимации. Запись №4 в README.
+// ИИ: Codex. Поиск, фильтрация и управление с клавиатуры. Записи №1, №3, №4 и №7 в README.
 
 import { products, recipes } from '../pages/recipes/recipesData.js';
 import { previewDinner } from './slider.js';
@@ -33,6 +32,7 @@ function createProductButton(id, product) {
 function initSearch(form, grid) {
   const search = form.querySelector('input[type="search"]');
   const empty = form.querySelector('.M_no_product');
+  const clear = empty.querySelector('button');
 
   function filterProducts() {
     const query = search.value.trim().toLowerCase().replaceAll('ё', 'е');
@@ -46,7 +46,13 @@ function initSearch(form, grid) {
 
   const animateSearch = () => filterGrid(grid, filterProducts);
   search.addEventListener('input', animateSearch);
-  empty.querySelector('button').addEventListener('click', () => {
+  search.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' || event.isComposing || !search.value.trim()) return;
+    event.preventDefault();
+    const first = grid.querySelector('button:not([hidden])');
+    (first || clear).focus();
+  });
+  clear.addEventListener('click', () => {
     search.value = '';
     animateSearch();
     search.focus();
@@ -78,8 +84,8 @@ function pickDinner(form, results) {
   showDishes(results, matches);
   const empty = results.querySelector('.M_no_recipes');
   empty.hidden = matches.length > 0;
-  if (matches.length) previewDinner(matches);
-  else empty.querySelector('p').textContent = missingProducts(available);
+  if (!matches.length) empty.querySelector('p').textContent = missingProducts(available);
+  previewDinner(matches);
 }
 
 export function initKitchen(navigate) {

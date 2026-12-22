@@ -1,4 +1,4 @@
-// ИИ: Codex написал переходы между страницами и анимацию списков. Запись №4 в README.
+// ИИ: Codex. Анимация экранов и списков. Запись №4 в README.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const easeOut = 'cubic-bezier(0.22, 0.8, 0.28, 1)';

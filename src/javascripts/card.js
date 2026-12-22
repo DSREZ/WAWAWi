@@ -1,4 +1,4 @@
-// ИИ: Codex написал логику карточки. Запись №1 в README. Структура модулей — запись №3.
+// ИИ: Codex. Карточка рецепта и переход к шагам. Записи №1, №3 и №7 в README.
 
 import { products } from '../pages/recipes/recipesData.js';
 
@@ -60,6 +60,15 @@ export function showCard(section, recipe) {
   showSide(false);
   card.addEventListener('click', flip);
   // При смене рецепта кнопка остаётся на странице, поэтому заменяем обработчик.
-  if (action) action.onclick = flip;
+  if (action) {
+    action.onclick = () => {
+      flip();
+      const bounds = card.getBoundingClientRect();
+      if (bounds.top >= 0 && bounds.bottom <= window.innerHeight) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+    };
+  }
   section.querySelector('.W_card').replaceChildren(card);
 }
