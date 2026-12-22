@@ -1,0 +1,244 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+.C_steps,
+.C_dishes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.C_steps {
+  margin-top: 56px;
+}
+.C_steps picture {
+  height: 125px;
+  padding-top: 6px;
+}
+.C_steps li:nth-child(2) picture {
+  padding-top: 19px;
+}
+.C_steps li:last-child picture {
+  padding-top: 4px;
+}
+.C_steps li:last-child img {
+  width: 92px;
+}
+.C_steps .title_h3 {
+  font-size: clamp(24px, 2.45vw, 33px);
+  line-height: 43px;
+  letter-spacing: -0.03em;
+}
+.C_steps p {
+  font-size: clamp(16px, 1.44vw, 19px);
+  line-height: 28px;
+  margin-top: 16px;
+}
+.C_products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 29px;
+}
+.C_products button {
+  height: 56px;
+  border-radius: 16px;
+  border: 1px solid var(--ink);
+  padding: 0 12px;
+  justify-content: flex-start;
+}
+.C_products img {
+  width: 32px;
+}
+.C_products button::after {
+  width: 14px;
+  height: 14px;
+  margin-left: auto;
+  background-image: url('../../images/add.svg');
+}
+.C_products [aria-pressed='true'] {
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+.C_products [aria-pressed='true']::after,
+.A_save_button[aria-pressed='true']::before {
+  background-image: url('../../images/check.svg');
+}
+.C_options {
+  display: flex;
+  gap: 12px;
+}
+.C_options label {
+  flex: 1;
+}
+.C_options span {
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  white-space: nowrap;
+}
+.C_slider_dots {
+  display: flex;
+}
+.C_slider_dots button {
+  min-width: 26px;
+  height: 44px;
+}
+.C_slider_dots button::before {
+  content: '';
+  background: #d0cbc0;
+  border-radius: 8px;
+  width: 8px;
+  height: 8px;
+  transition: width 0.18s;
+}
+.C_slider_dots [aria-current='true']::before {
+  width: 26px;
+  background: var(--coral);
+  margin: 0 5px;
+}
+.C_stickers {
+  top: 120cqw;
+  left: 6.92cqw;
+  right: 6.92cqw;
+  display: flex;
+  justify-content: center;
+  gap: 12.5cqw;
+  border-top: 1px solid #ffffff40;
+  padding-top: 3.1cqw;
+}
+.C_stickers img {
+  width: 12.5cqw;
+}
+.C_instructions {
+  display: grid;
+  gap: 3.5cqw;
+  border-top: 1px solid #dcd7cd;
+  padding-top: 5cqw;
+  counter-reset: step;
+}
+.C_instructions span {
+  display: flex;
+  counter-increment: step;
+}
+.C_instructions span::before {
+  content: counter(step);
+  flex: none;
+  width: 7cqw;
+  font-weight: 800;
+  font-size: 4.25cqw;
+}
+@media (hover: hover) {
+  .C_options label:hover span,
+  .C_products button:hover {
+    box-shadow: inset 0 0 0 1px;
+  }
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  .C_options {
+    gap: 8px;
+  }
+  .C_products button {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .C_steps .title_h3 {
+    font-size: 2.6vw;
+  }
+  .C_steps p {
+    font-size: 15px;
+    line-height: 22px;
+    margin-top: 8px;
+  }
+  .C_steps li:nth-child(2) img {
+    max-width: 90%;
+  }
+  .C_products {
+    gap: 8px;
+  }
+  .C_options span,
+  .C_products button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 740px) {
+  .C_steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 28px;
+  }
+  .C_steps li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    column-gap: 12px;
+    row-gap: 4px;
+  }
+  .C_steps li picture,
+  .C_steps li:nth-child(2) picture,
+  .C_steps li:last-child picture {
+    grid-row: 1 / 3;
+    padding: 0;
+    height: auto;
+    display: grid;
+    place-items: center;
+  }
+  .C_steps li:last-child img {
+    width: 58px;
+  }
+  .C_steps li:first-child img {
+    transform: translateY(-6px);
+  }
+  .C_steps li:nth-child(2) img {
+    transform: translateY(-14px);
+  }
+  .C_steps li:last-child img {
+    transform: translateY(-6px);
+  }
+  .C_steps .title_h3 {
+    font-size: 23px;
+    line-height: 29px;
+    letter-spacing: -0.025em;
+  }
+  .C_steps p {
+    font-size: 15px;
+    line-height: 22px;
+    margin: 0;
+    letter-spacing: 0;
+  }
+  .C_products {
+    margin-top: 22px;
+  }
+  .C_options {
+    gap: 10px;
+  }
+  .C_dishes {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 385px) {
+  .C_steps li {
+    grid-template-columns: 72px 1fr;
+  }
+  .C_steps img {
+    max-width: 72px;
+  }
+  .C_steps .title_h3 {
+    font-size: 21px;
+  }
+  .C_products,
+  .C_options {
+    gap: 8px;
+  }
+  .C_products button {
+    padding-inline: 8px;
+    gap: 5px;
+    font-size: 13px;
+  }
+  .C_products img {
+    width: 27px;
+  }
+  .C_options span {
+    gap: 4px;
+    font-size: 13px;
+  }
+}

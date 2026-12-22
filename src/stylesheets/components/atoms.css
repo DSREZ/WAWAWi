@@ -1,0 +1,237 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+/* ИИ: Codex изменил стили переходов. Запись №4 в README. */
+
+button,
+input,
+fieldset {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  min-width: 0;
+}
+a,
+button,
+label {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:focus-visible,
+input[type='radio']:focus-visible + span {
+  outline: 3px solid #975021;
+  outline-offset: 4px;
+}
+.A_button,
+.A_save_button,
+.A_collection_link,
+.C_options span,
+.C_products button,
+.M_slider_controls button,
+.M_tip,
+.A_time,
+.A_method {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.A_button {
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 54px;
+  padding: 10px 18px;
+  justify-content: space-between;
+  gap: 16px;
+}
+.A_button::after,
+.A_collection_link::before,
+.A_save_button::before,
+.A_time::before,
+.C_products button::after,
+.A_method::before,
+input:checked + span::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: center / contain no-repeat;
+}
+.A_button::after {
+  background-image: url('../../images/arrow-light.svg');
+}
+.A_text_link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+.A_logo {
+  justify-self: start;
+}
+.A_logo img {
+  width: clamp(154px, 16vw, 208px);
+}
+.A_collection_link {
+  background: var(--tofu);
+  min-height: 44px;
+  width: 135px;
+  justify-self: end;
+  gap: 10px;
+}
+.A_collection_link::before,
+.A_save_button::before {
+  background-image: url('../../images/collection.svg');
+  width: 16px;
+  height: 17px;
+}
+.A_pick_link {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  padding-block: 12px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+input[type='search'] {
+  width: 100%;
+  height: 52px;
+  border: 1px solid;
+  border-radius: 16px;
+  padding-inline: 16px;
+  font-size: 15px;
+  appearance: none;
+}
+input::placeholder {
+  color: var(--ink);
+  opacity: 1;
+}
+input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+input:checked + span::before {
+  width: 14px;
+  height: 14px;
+  background-image: url('../../images/check-light.svg');
+}
+.A_card_photo,
+.M_card_front::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.A_card_title,
+.A_card_number,
+.M_card_info,
+.C_stickers {
+  position: absolute;
+  z-index: 1;
+}
+.A_card_title {
+  top: 6.92cqw;
+  left: 6.92cqw;
+  font-size: 10.045cqw;
+  line-height: 1.036;
+  font-weight: 700;
+  letter-spacing: -0.043em;
+  white-space: pre-line;
+}
+.A_card_number {
+  right: 6.92cqw;
+  top: 8.26cqw;
+  font-size: 3.57cqw;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+.A_method::before {
+  background-image: url('../../images/skillet.svg');
+}
+.A_method.cold::before {
+  background-image: url('../../images/cold.svg');
+}
+.A_turn {
+  margin-left: auto;
+  width: 10.5cqw;
+  height: 10.5cqw;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: center / 4.91cqw no-repeat url('../../images/flip.svg');
+}
+.A_amount,
+.C_instructions {
+  font-size: 4.69cqw;
+  line-height: 1.395;
+  letter-spacing: -0.019em;
+}
+.A_amount {
+  color: #484943;
+  margin: 4.7cqw 0 6cqw;
+}
+.A_time::before {
+  background-image: url('../../images/clock.svg');
+  width: 20px;
+  height: 20px;
+}
+.A_save_button {
+  width: 154px;
+  min-height: 44px;
+  border: 1px solid var(--ink);
+  position: relative;
+}
+.A_save_button[aria-pressed='true'] {
+  background: var(--yellow);
+}
+@media (hover: hover) {
+  .A_button:hover {
+    background: #414d40;
+  }
+  .A_collection_link:hover,
+  .A_save_button:not([aria-pressed='true']):hover,
+  .M_slider_controls .A_previous:hover,
+  .M_slider_controls .A_next:hover {
+    background-color: #f5d594;
+  }
+  .A_save_button[aria-pressed='true']:hover,
+  .C_products [aria-pressed='true']:hover {
+    background: #f6c96f;
+  }
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  .A_save_button {
+    width: 140px;
+  }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .A_logo img {
+    width: 140px;
+  }
+}
+@media (max-width: 740px) {
+  .A_logo img {
+    width: 132px;
+  }
+  .A_button {
+    font-size: 16px;
+    padding-inline: 20px;
+  }
+  .A_button::after {
+    width: 20px;
+    height: 20px;
+  }
+  .A_pick_link {
+    width: 100%;
+    padding: 11px 0;
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.005em;
+    text-align: center;
+    text-decoration: none;
+  }
+}

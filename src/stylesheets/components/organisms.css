@@ -1,0 +1,109 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+.O_header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-top: 28px;
+  position: relative;
+  z-index: 2;
+}
+.O_slider {
+  padding-top: 26px;
+  align-self: center;
+}
+.O_slider .W_card {
+  width: 82.35%;
+  margin: 0 auto;
+  position: relative;
+  isolation: isolate;
+}
+.O_slider .W_card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 125%;
+  height: 114.8%;
+  top: -6.38%;
+  left: -13.17%;
+  background: url('../../images/stack.svg') center / contain no-repeat;
+}
+.W_card {
+  container-type: inline-size;
+  perspective: 1400px;
+}
+.O_recipe_card {
+  display: block;
+  width: 100%;
+  position: relative;
+  aspect-ratio: 5 / 7;
+  transform-style: preserve-3d;
+  text-align: left;
+  transition: transform 0.48s cubic-bezier(0.3, 0.7, 0.25, 1);
+  border-radius: 4cqw;
+}
+.O_recipe_card[aria-pressed='true'] {
+  transform: rotateY(180deg);
+}
+.O_footer {
+  min-height: 139px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.O_footer ul {
+  display: flex;
+  gap: 32px;
+}
+.O_footer a:last-child {
+  font-size: 18px;
+  font-weight: 700;
+}
+@media (hover: hover) {
+  .O_recipe_card:hover .A_turn {
+    background-color: #ffffff35;
+  }
+  .O_recipe_card:hover .M_card_back .A_turn {
+    background-color: var(--tofu);
+  }
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  .O_footer ul {
+    gap: 20px;
+    font-size: 15px;
+  }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .O_footer ul {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+@media (max-width: 740px) {
+  .O_header {
+    padding-top: 24px;
+    grid-template-columns: auto auto;
+  }
+  .O_footer {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 26px 10px;
+    min-height: 193px;
+    padding: 30px 0 38px;
+  }
+  .O_footer img {
+    width: 132px;
+  }
+  .O_footer ul {
+    flex-direction: column;
+    gap: 5px;
+    grid-row: 2;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .O_footer a:last-child {
+    justify-self: end;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,263 @@
+/* ИИ: Codex написал код по макету и оформил его по примеру Easily. Записи №1 и №3 в README. */
+
+.M_navigation_menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(21px, 3.15vw, 45px);
+}
+.M_navigation_menu a {
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 700;
+  padding-block: 12px;
+}
+.M_no_product {
+  padding: 8px 0;
+}
+fieldset {
+  margin-top: 29px;
+}
+fieldset + fieldset {
+  margin-top: 26px;
+}
+legend {
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 22px;
+}
+form .A_button {
+  margin-top: 43px;
+  width: 100%;
+}
+.M_tip {
+  justify-content: flex-start;
+  border-radius: 16px;
+  background: var(--tofu);
+  padding: 15px 19px;
+  gap: 15px;
+  min-height: 84px;
+}
+.M_tip p {
+  max-width: 252px;
+}
+.M_tip img {
+  width: 48px;
+}
+.M_slider_controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(292px, 88%);
+  margin: 50px auto 0;
+}
+.M_slider_controls .A_previous,
+.M_slider_controls .A_next {
+  background: #fffefa url('../../images/arrow.svg') center / 20px no-repeat;
+  border: 1px solid #d5d0c7;
+  width: 44px;
+  height: 44px;
+}
+.M_slider_controls .A_previous {
+  transform: rotate(180deg);
+}
+.M_card_front,
+.M_card_back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.M_card_front {
+  color: white;
+  background: #36291c;
+}
+.M_card_front::after {
+  content: '';
+  background: linear-gradient(
+    180deg,
+    rgb(12 9 5 / 0.75),
+    rgb(12 9 5 / 0.53) 21%,
+    transparent 42%,
+    transparent 57%,
+    rgb(12 9 5 / 0.55) 76%,
+    rgb(12 9 5 / 0.88)
+  );
+}
+.M_card_info {
+  left: 6.92cqw;
+  right: 6.92cqw;
+  top: 106.25cqw;
+  display: flex;
+  gap: 5.5cqw;
+  align-items: center;
+}
+.M_card_info .A_time,
+.A_method {
+  gap: 2cqw;
+  font-weight: 600;
+  font-size: 4.64cqw;
+  line-height: 1.35;
+  letter-spacing: -0.023em;
+}
+.M_card_info .A_time::before,
+.A_method::before {
+  width: 5.8cqw;
+  height: 5.8cqw;
+}
+.M_card_info .A_time::before {
+  background-image: url('../../images/clock-light.svg');
+}
+.M_card_back {
+  background: white;
+  color: #1a1b19;
+  transform: rotateY(180deg);
+  padding: 6.92cqw;
+  display: flex;
+  flex-direction: column;
+}
+.M_card_back strong {
+  font-size: 7.59cqw;
+  line-height: 1.06;
+  letter-spacing: -0.044em;
+}
+.M_portion {
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  margin-top: auto;
+  color: #60615b;
+  font-size: 3.8cqw;
+  font-weight: 600;
+}
+.M_portion img {
+  width: 23cqw;
+}
+.M_card_back .A_turn {
+  border-color: #cbcbc4;
+  background-image: url('../../images/flip-dark.svg');
+}
+.M_dish {
+  min-width: 0;
+  position: relative;
+  border: 1px solid var(--ink);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.M_dish a {
+  display: block;
+}
+.M_dish a:focus-visible {
+  outline-offset: -4px;
+  border-radius: 22px;
+}
+.M_dish a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.M_dish img {
+  width: 100%;
+  height: clamp(164px, 15.6vw, 206px);
+  object-fit: cover;
+  transition: transform 0.35s;
+}
+.M_dish .title_h3 {
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 26px;
+  padding: 16px 16px 0;
+}
+.M_dish > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 8px 16px 16px;
+}
+.M_no_recipes .A_text_link {
+  display: inline-block;
+  margin: 20px 28px 0 0;
+}
+.M_no_recipes p {
+  font-size: 19px;
+  max-width: 600px;
+}
+@media (hover: hover) {
+  .M_dish a:hover img {
+    transform: scale(1.025);
+  }
+  .M_navigation_menu a:hover,
+  .A_pick_link:hover,
+  .A_another_link:hover,
+  .A_back_link:hover,
+  .O_footer a:hover,
+  .A_text_link:hover {
+    color: #9e432d;
+  }
+}
+@media (min-width: 741px) and (max-width: 1199px) {
+  .M_dish > div {
+    padding-inline: 12px;
+  }
+  .M_dish .title_h3 {
+    padding-inline: 12px;
+  }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  .M_navigation_menu {
+    gap: 14px;
+  }
+  .M_navigation_menu a {
+    font-size: 15px;
+  }
+  .M_dish > div {
+    padding: 6px 8px 12px;
+    gap: 3px;
+  }
+  .M_dish .title_h3 {
+    font-size: 18px;
+    padding: 10px 8px 0;
+  }
+  .M_dish .A_save_button {
+    font-size: 12px;
+    gap: 5px;
+    width: 117px;
+    min-height: 40px;
+  }
+  .M_dish .A_time {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .M_dish .A_time::before {
+    width: 15px;
+  }
+  .M_card_back .C_instructions {
+    gap: 2.4cqw;
+  }
+}
+@media (max-width: 740px) {
+  fieldset,
+  fieldset + fieldset {
+    margin-top: 22px;
+  }
+  form .A_button {
+    margin-top: 22px;
+  }
+  .M_dish img {
+    height: clamp(160px, 46.667vw, 240px);
+  }
+  .M_dish .A_save_button {
+    width: 137px;
+    min-height: 39px;
+    font-size: 12.5px;
+  }
+  .M_dish > div {
+    padding-bottom: 18px;
+    padding-top: 10px;
+  }
+  .M_dish .title_h3 {
+    padding-top: 17px;
+  }
+}
