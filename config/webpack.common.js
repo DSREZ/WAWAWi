@@ -5,10 +5,14 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  entry: './src/index.js',
+  // ИИ: Codex добавил отдельную точку входа для UI-кита. Запись №5 в README.
+  entry: {
+    index: './src/index.js',
+    'ui-kit': './src/pages/ui-kit/ui-kit.js'
+  },
   output: {
     path: path.resolve(__dirname, '..'),
-    filename: 'dev_build/index.js',
+    filename: 'dev_build/[name].js',
     publicPath: ''
   },
   module: {
@@ -38,13 +42,21 @@ module.exports = {
     new HtmlWebpackPlugin({
       template: './src/index.html',
       filename: 'index.html',
+      chunks: ['index'],
       minify: false
     }),
-    new MiniCssExtractPlugin({ filename: 'dev_build/index.css' }),
+    new HtmlWebpackPlugin({
+      template: './src/ui-kit.html',
+      filename: 'ui-kit.html',
+      chunks: ['ui-kit'],
+      minify: false
+    }),
+    new MiniCssExtractPlugin({ filename: 'dev_build/[name].css' }),
     new CopyPlugin({
       patterns: [
         { from: 'src/images', to: 'images' },
-        { from: 'src/fonts', to: 'fonts' }
+        { from: 'src/fonts', to: 'fonts' },
+        { from: 'src/stylesheets/variables.css', to: 'dev_build/variables.css' }
       ]
     })
   ]
