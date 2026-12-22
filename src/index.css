@@ -1,4 +1,6 @@
-/* ИИ: Codex. Адаптивная вёрстка главной. Записи №1 и №3 в README. */
+/* ИИ: Codex. Адаптивная вёрстка главной. Записи №1, №3 и №8 в README. */
+
+@import './404.css';
 
 .O_hero,
 .O_about {
@@ -149,6 +151,33 @@ img[data-food='eggs'] {
 .O_invitation .A_button {
   width: 279px;
   flex: none;
+}
+.W_invitation_actions {
+  display: grid;
+  gap: 8px;
+}
+.A_app_link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.A_app_link span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.A_app_link small {
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 12px;
+}
+.A_app_link:hover {
+  color: #9e432d;
 }
 @media (min-width: 741px) and (max-width: 1199px) {
   .O_hero p {

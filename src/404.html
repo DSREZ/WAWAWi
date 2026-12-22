@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <!-- ИИ: Codex. Страница ошибки и пути для GitHub Pages. Запись №8 в README. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#faf6f0" />
+    <title>404 · Страница не найдена · WAWAWi</title>
+    <base href="/WAWAWi/" />
+    <script>
+      // GitHub сохраняет исходный URL ошибки. На диске отсчитываем пути от файла.
+      const base = document.querySelector('base');
+      if (location.protocol === 'file:') base.href = new URL('.', location.href).href;
+      else if (!location.pathname.startsWith('/WAWAWi/')) base.href = '/';
+
+      // Загружаем общие стили только после выбора корневого каталога.
+      const styles = document.createElement('link');
+      styles.rel = 'stylesheet';
+      styles.href = 'dev_build/index.css';
+      styles.setAttribute('blocking', 'render');
+      document.head.append(styles);
+    </script>
+    <noscript><link rel="stylesheet" href="dev_build/index.css" /></noscript>
+    <link rel="icon" href="images/vi-cup.svg" type="image/svg+xml" />
+  </head>
+  <body class="O_error_page">
+    <%= require('./partials/header.html')
+      .replaceAll('href="#', 'href="index.html#')
+      .replace('<img ', '<img loading="lazy" ') %>
+    <main class="O_not_found">
+      <div class="M_error_number" aria-hidden="true">
+        <span>4</span>
+        <img loading="lazy" src="images/vi-empty.svg" alt="" width="127" height="133" />
+        <span>4</span>
+      </div>
+      <h1 class="title_h1">
+        <span class="visually_hidden">Ошибка 404. </span>
+        <span id="error-title">Страница не найдена</span>
+      </h1>
+      <p id="error-message">Ви даже в кружку заглянул. Здесь её нет.</p>
+      <div class="C_error_actions">
+        <a class="A_button" href="index.html#recipes">К рецептам</a>
+        <a class="A_pick_link" href="index.html">На главную</a>
+      </div>
+    </main>
+    <script>
+      if (new URLSearchParams(location.search).get('from') === 'app') {
+        const title = 'Приложение ещё готовится';
+        document.title = '404 · ' + title + ' · WAWAWi';
+        document.querySelector('#error-title').textContent = title;
+        document.querySelector('#error-message').textContent =
+          'А пока выбирай ужин прямо на сайте. Все рецепты уже здесь.';
+      }
+    </script>
+  </body>
+</html>

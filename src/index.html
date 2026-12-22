@@ -19,7 +19,7 @@
     <link rel="icon" href="images/vi-cup.svg" type="image/svg+xml" />
   </head>
   <body id="top" class="O_index_body">
-    <!-- ИИ: Codex. Главная страница. Записи №1 и №3 в README. -->
+    <!-- ИИ: Codex. Главная страница. Записи №1, №3 и №8 в README. -->
     <%= require('./partials/header.html') %>
     <main class="O_main">
       <div id="home" class="W_home">
@@ -206,7 +206,12 @@
               к блюду после пар.
             </p>
           </div>
-          <a class="A_button" href="#collection">Открыть коллекцию</a>
+          <div class="W_invitation_actions">
+            <a class="A_button" href="#collection">Открыть коллекцию</a>
+            <a class="A_app_link" href="404.html?from=app">
+              <span>Скачать приложение</span> <small>Скоро</small>
+            </a>
+          </div>
         </section>
 
         <%= require('./partials/footer.html') %>
